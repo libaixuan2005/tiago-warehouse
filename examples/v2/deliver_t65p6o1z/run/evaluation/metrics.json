@@ -1,0 +1,57 @@
+{
+  "passed": true,
+  "seed": 7,
+  "mode": "deliver",
+  "expected": [
+    "shelf1",
+    "shelf3",
+    "shelf6",
+    "shelf7",
+    "shelf8"
+  ],
+  "detected": [
+    "shelf1",
+    "shelf3",
+    "shelf6",
+    "shelf7",
+    "shelf8"
+  ],
+  "empty": [
+    "shelf2",
+    "shelf4",
+    "shelf5",
+    "shelf9"
+  ],
+  "missed": [],
+  "unexpected": [],
+  "unresolved": [],
+  "observations_match": true,
+  "spawn_xy_error_mm": {
+    "shelf1": 0.46,
+    "shelf3": 1.77,
+    "shelf6": 1.64,
+    "shelf7": 2.07,
+    "shelf8": 1.61
+  },
+  "contacts": {
+    "robot_contact_steps": 0,
+    "robot_collision_events": 0,
+    "static_obstacle_collision_events": 0
+  },
+  "audit_sim_s": 121.0,
+  "total_sim_s": 363.3,
+  "delivered": [
+    [
+      "shelf7",
+      "A"
+    ],
+    [
+      "shelf8",
+      "B"
+    ],
+    [
+      "shelf1",
+      "C"
+    ]
+  ]
+}

@@ -1,0 +1,154 @@
+{"phase": "TOURS", "elapsed_s": 1.7137027890003083, "sim_s": 9.4, "plan": {"robot1": ["shelf1", "shelf4", "shelf7"], "robot2": ["shelf8", "shelf5", "shelf2"], "robot3": ["shelf3", "shelf6", "shelf9"]}, "estimated_sim_s": 84.83928094623322}
+{"phase": "MOTION_PERMITTED", "elapsed_s": 1.7474642040001527, "sim_s": 9.5}
+{"phase": "SCHEDULED", "elapsed_s": 1.8067535570003201, "sim_s": 9.5, "robot": "robot1", "station": "shelf1", "windows": [], "launch_s": 9.5, "key": "12e610b65d99b3228683"}
+{"phase": "RESERVED", "elapsed_s": 1.8072855340001297, "sim_s": 9.5, "robot": "robot1", "station": "shelf1", "path": [[-5.247954303128071, 0.00030700645831422844], [-3.75, 4.0], [-3.4, 4.0]], "wait_wall_s": 0.005}
+{"phase": "SCHEDULED", "elapsed_s": 1.808887403999961, "sim_s": 9.5, "robot": "robot2", "station": "shelf8", "windows": [], "launch_s": 9.5, "key": "aaa6a534890b9788bbcd"}
+{"phase": "RESERVED", "elapsed_s": 1.809785115000068, "sim_s": 9.5, "robot": "robot2", "station": "shelf8", "path": [[-1.598925373652457, -6.199876576660785], [0.65, -4.0], [1.0, -4.0]], "wait_wall_s": 0.004}
+{"phase": "SCHEDULED", "elapsed_s": 1.8119130250001945, "sim_s": 9.5, "robot": "robot3", "station": "shelf3", "windows": [], "launch_s": 9.5, "key": "45865d7d20b13cd525ef"}
+{"phase": "RESERVED", "elapsed_s": 1.8128926710000997, "sim_s": 9.5, "robot": "robot3", "station": "shelf3", "path": [[4.500016605261465, 6.000216025352439], [5.050000000000001, 4.0], [5.4, 4.0]], "wait_wall_s": 0.007}
+{"phase": "MOVEMENT", "elapsed_s": 1.8268582640002933, "sim_s": 9.600000000000001, "robot": "robot1", "station": "shelf1"}
+{"phase": "MOVEMENT", "elapsed_s": 1.8274484260000463, "sim_s": 9.600000000000001, "robot": "robot2", "station": "shelf8"}
+{"phase": "MOVEMENT", "elapsed_s": 1.8280184019999979, "sim_s": 9.600000000000001, "robot": "robot3", "station": "shelf3"}
+{"phase": "AT_SHELF", "elapsed_s": 26.356141539999953, "sim_s": 33.7, "robot": "robot3", "station": "shelf3"}
+{"phase": "OBSERVED", "elapsed_s": 30.021399957000085, "sim_s": 37.2, "station": "shelf3", "robot": "robot3", "attempt": 1, "state": "empty", "clear_frames": 4, "frames": 0, "device": "cuda"}
+{"phase": "SCHEDULED", "elapsed_s": 30.023924750000333, "sim_s": 37.2, "robot": "robot3", "station": "shelf6", "windows": [], "launch_s": 37.2, "key": "ac3304b8a2626842f1fa"}
+{"phase": "RESERVED", "elapsed_s": 30.02426202200013, "sim_s": 37.2, "robot": "robot3", "station": "shelf6", "path": [[5.375815550332106, 4.002920603846935], [5.050000000000001, 0.0], [5.4, 0.0]], "wait_wall_s": 0.001}
+{"phase": "MOVEMENT", "elapsed_s": 30.13251697700025, "sim_s": 37.400000000000006, "robot": "robot3", "station": "shelf6"}
+{"phase": "AT_SHELF", "elapsed_s": 30.347688484000173, "sim_s": 37.6, "robot": "robot2", "station": "shelf8"}
+{"phase": "OBSERVED", "elapsed_s": 34.0351974350001, "sim_s": 41.2, "station": "shelf8", "robot": "robot2", "attempt": 1, "state": "empty", "clear_frames": 4, "frames": 0, "device": "cuda"}
+{"phase": "SCHEDULED", "elapsed_s": 34.038827897000374, "sim_s": 41.2, "robot": "robot2", "station": "shelf5", "windows": [], "launch_s": 41.2, "key": "813965f107c4d1a812dd"}
+{"phase": "RESERVED", "elapsed_s": 34.03918061100012, "sim_s": 41.2, "robot": "robot2", "station": "shelf5", "path": [[0.9776335398087111, -3.9984149505953255], [0.65, 0.0], [1.0, 0.0]], "wait_wall_s": 0.001}
+{"phase": "MOVEMENT", "elapsed_s": 34.21526099100038, "sim_s": 41.400000000000006, "robot": "robot2", "station": "shelf5"}
+{"phase": "AT_SHELF", "elapsed_s": 37.43960515200024, "sim_s": 44.6, "robot": "robot1", "station": "shelf1"}
+{"phase": "OBSERVED", "elapsed_s": 41.18959152100024, "sim_s": 48.2, "station": "shelf1", "robot": "robot1", "attempt": 1, "state": "available", "clear_frames": 0, "frames": 4, "device": "cuda", "category": "box", "position": [-2.715629428059965, 4.062160789155168, 0.78], "confidence": 0.9761658310890198}
+{"phase": "SCHEDULED", "elapsed_s": 41.19081356800007, "sim_s": 48.2, "robot": "robot1", "station": "shelf4", "windows": [], "launch_s": 48.2, "key": "4e020746dc69fea0a6f5"}
+{"phase": "RESERVED", "elapsed_s": 41.19119954000007, "sim_s": 48.2, "robot": "robot1", "station": "shelf4", "path": [[-3.4260646136522, 4.0001521394628625], [-3.75, 0.0], [-3.4, 0.0]], "wait_wall_s": 0.001}
+{"phase": "MOVEMENT", "elapsed_s": 41.32132074500032, "sim_s": 48.400000000000006, "robot": "robot1", "station": "shelf4"}
+{"phase": "AT_SHELF", "elapsed_s": 66.57923606700024, "sim_s": 73.5, "robot": "robot3", "station": "shelf6"}
+{"phase": "OBSERVED", "elapsed_s": 70.40600464600038, "sim_s": 77.2, "station": "shelf6", "robot": "robot3", "attempt": 1, "state": "empty", "clear_frames": 4, "frames": 0, "device": "cuda"}
+{"phase": "SCHEDULED", "elapsed_s": 70.40732293100018, "sim_s": 77.2, "robot": "robot3", "station": "shelf9", "windows": [], "launch_s": 77.2, "key": "527bf1660dfaa8034229"}
+{"phase": "RESERVED", "elapsed_s": 70.40768159900017, "sim_s": 77.2, "robot": "robot3", "station": "shelf9", "path": [[5.378400552782206, 0.0005609109011972535], [5.050000000000001, -4.0], [5.4, -4.0]], "wait_wall_s": 0.001}
+{"phase": "MOVEMENT", "elapsed_s": 70.55415611800026, "sim_s": 77.4, "robot": "robot3", "station": "shelf9"}
+{"phase": "AT_SHELF", "elapsed_s": 72.16953261800018, "sim_s": 79.0, "robot": "robot2", "station": "shelf5"}
+{"phase": "OBSERVED", "elapsed_s": 75.89820952100035, "sim_s": 82.60000000000001, "station": "shelf5", "robot": "robot2", "attempt": 1, "state": "available", "clear_frames": 0, "frames": 4, "device": "cuda", "category": "box", "position": [1.7175561550375236, -0.10570008321990712, 0.78], "confidence": 0.956866443157196}
+{"phase": "SCHEDULED", "elapsed_s": 75.89950405800028, "sim_s": 82.60000000000001, "robot": "robot2", "station": "shelf2", "windows": [], "launch_s": 82.60000000000001, "key": "628a737719438deeb449"}
+{"phase": "RESERVED", "elapsed_s": 75.90110382000012, "sim_s": 82.60000000000001, "robot": "robot2", "station": "shelf2", "path": [[0.9757494229976653, -0.0023258969033514987], [0.65, 4.0], [1.0, 4.0]], "wait_wall_s": 0.002}
+{"phase": "MOVEMENT", "elapsed_s": 76.05027959500012, "sim_s": 82.80000000000001, "robot": "robot2", "station": "shelf2"}
+{"phase": "AT_SHELF", "elapsed_s": 78.46959688900006, "sim_s": 85.2, "robot": "robot1", "station": "shelf4"}
+{"phase": "OBSERVED", "elapsed_s": 82.18247188400028, "sim_s": 88.80000000000001, "station": "shelf4", "robot": "robot1", "attempt": 1, "state": "empty", "clear_frames": 4, "frames": 0, "device": "cuda"}
+{"phase": "SCHEDULED", "elapsed_s": 82.18414798000003, "sim_s": 88.80000000000001, "robot": "robot1", "station": "shelf7", "windows": [], "launch_s": 88.80000000000001, "key": "9441b1460f836ec1b059"}
+{"phase": "RESERVED", "elapsed_s": 82.18445920400018, "sim_s": 88.80000000000001, "robot": "robot1", "station": "shelf7", "path": [[-3.424159986121568, 0.0013017822845191596], [-3.75, -4.0], [-3.4, -4.0]], "wait_wall_s": 0.001}
+{"phase": "MOVEMENT", "elapsed_s": 82.37215106300027, "sim_s": 89.0, "robot": "robot1", "station": "shelf7"}
+{"phase": "AT_SHELF", "elapsed_s": 107.92593329200008, "sim_s": 114.0, "robot": "robot3", "station": "shelf9"}
+{"phase": "OBSERVED", "elapsed_s": 112.57713368800023, "sim_s": 118.4, "station": "shelf9", "robot": "robot3", "attempt": 1, "state": "empty", "clear_frames": 4, "frames": 0, "device": "cuda"}
+{"phase": "AT_SHELF", "elapsed_s": 113.47337484200034, "sim_s": 119.30000000000001, "robot": "robot2", "station": "shelf2"}
+{"phase": "OBSERVED", "elapsed_s": 118.04378642500023, "sim_s": 123.7, "station": "shelf2", "robot": "robot2", "attempt": 1, "state": "available", "clear_frames": 0, "frames": 4, "device": "cuda", "category": "box", "position": [1.6737422285872758, 3.9295761344906275, 0.78], "confidence": 0.9120900630950928}
+{"phase": "AT_SHELF", "elapsed_s": 120.6866808220002, "sim_s": 126.30000000000001, "robot": "robot1", "station": "shelf7"}
+{"phase": "OBSERVED", "elapsed_s": 125.30633650900018, "sim_s": 130.6, "station": "shelf7", "robot": "robot1", "attempt": 1, "state": "empty", "clear_frames": 4, "frames": 0, "device": "cuda"}
+{"phase": "AUDIT_DONE", "elapsed_s": 125.34328325000024, "sim_s": 130.70000000000002, "counts": {"unknown": 0, "empty": 6, "available": 3, "uncertain": 0}}
+{"phase": "ASSIGNED", "elapsed_s": 125.42475491200003, "sim_s": 130.70000000000002, "orders": {"robot2": ["shelf2", "B"]}, "travel_estimate_sim_s": 48.54482061037128, "order_ids": {"B": "initial-B"}}
+{"phase": "INITIALIZING", "elapsed_s": 125.4468841920002, "sim_s": 130.8, "robot": "robot2"}
+{"phase": "SCHEDULED", "elapsed_s": 125.48344566300011, "sim_s": 130.8, "robot": "robot2", "station": "shelf2", "windows": [], "launch_s": 130.8, "key": "67e541d87fe7daec7e21"}
+{"phase": "RESERVED", "elapsed_s": 125.48628168300002, "sim_s": 130.8, "robot": "robot2", "station": "shelf2", "path": [[0.9762650043593619, 3.9984530282743354], [1.0, 4.0]], "wait_wall_s": 0.003}
+{"phase": "DRIVE", "elapsed_s": 125.48705579200032, "sim_s": 130.8, "robot": "robot2", "target": "shelf2"}
+{"phase": "MOVEMENT", "elapsed_s": 125.64799784800016, "sim_s": 131.0, "robot": "robot2", "station": "shelf2"}
+{"phase": "OBSERVE", "elapsed_s": 125.97202208900035, "sim_s": 131.3, "robot": "robot2", "shelf": "shelf2", "output": "~/warehouse_ws/evidence/v2/deliver_di332lia/run/mission/deliveries/robot2"}
+{"phase": "BOX_LOCATED", "elapsed_s": 130.39023784100027, "sim_s": 135.5, "robot": "robot2", "frames": 4, "device": "cuda", "confidence": 0.907, "xyz": [1.6745, 3.9296, 0.78]}
+{"phase": "PICK", "elapsed_s": 130.39089769700013, "sim_s": 135.5, "robot": "robot2", "shelf": "shelf2"}
+{"phase": "ORDER_PLANNED", "elapsed_s": 130.48382439600027, "sim_s": 135.6, "order_id": "demo-A", "zone": "A", "received_s": 135.5, "orders": {"robot1": ["shelf5", "A"]}, "changes": {}, "travel_estimate_sim_s": 77.23199890743574, "fixed_estimate_sim_s": null, "deadline_s": 141.6}
+{"phase": "ORDER_REJECTED", "elapsed_s": 130.5025654850001, "sim_s": 135.6, "reason": "订单编号重复", "order_id": "demo-A"}
+{"phase": "ORDER_PLANNED", "elapsed_s": 132.59762800800036, "sim_s": 137.70000000000002, "order_id": "demo-C", "zone": "C", "received_s": 137.60000000000002, "orders": {"robot3": ["shelf5", "A"], "robot1": ["shelf1", "C"]}, "changes": {"A": {"before": ["robot1", "shelf5"], "after": ["robot3", "shelf5"]}}, "travel_estimate_sim_s": 81.3188610147805, "fixed_estimate_sim_s": 89.17237233148093, "deadline_s": 141.6}
+{"phase": "PREGRASP", "elapsed_s": 132.63599388600005, "sim_s": 137.70000000000002, "robot": "robot2", "attempt": 1, "yaw_rad": 1.571}
+{"phase": "ASSIGNED", "elapsed_s": 136.71371957700012, "sim_s": 141.70000000000002, "orders": {"robot3": ["shelf5", "A"], "robot1": ["shelf1", "C"]}, "travel_estimate_sim_s": 81.32113159150964, "order_ids": {"A": "demo-A", "C": "demo-C"}}
+{"phase": "INITIALIZING", "elapsed_s": 136.7625208090003, "sim_s": 141.70000000000002, "robot": "robot1"}
+{"phase": "INITIALIZING", "elapsed_s": 136.7656649820001, "sim_s": 141.70000000000002, "robot": "robot3"}
+{"phase": "SCHEDULED", "elapsed_s": 136.76928583200015, "sim_s": 141.70000000000002, "robot": "robot1", "station": "shelf1", "windows": [], "launch_s": 141.70000000000002, "key": "2c17a81290eac21e82f2"}
+{"phase": "RESERVED", "elapsed_s": 136.77424161900035, "sim_s": 141.8, "robot": "robot1", "station": "shelf1", "path": [[-3.421925377454335, -3.999464398764666], [-3.75, 4.0], [-3.4, 4.0]], "wait_wall_s": 0.009}
+{"phase": "SCHEDULED", "elapsed_s": 136.77531860199997, "sim_s": 141.8, "robot": "robot3", "station": "shelf5", "windows": [], "launch_s": 141.8, "key": "fa2a16959dddfb9b67c0"}
+{"phase": "DRIVE", "elapsed_s": 136.77619706800033, "sim_s": 141.8, "robot": "robot1", "target": "shelf1"}
+{"phase": "RESERVED", "elapsed_s": 136.77658221499996, "sim_s": 141.8, "robot": "robot3", "station": "shelf5", "path": [[5.377456736891241, -3.9994957482996494], [0.9950000000000001, -0.905], [0.65, 0.0], [1.0, 0.0]], "wait_wall_s": 0.007}
+{"phase": "DRIVE", "elapsed_s": 136.78257219000034, "sim_s": 141.8, "robot": "robot3", "target": "shelf5"}
+{"phase": "MOVEMENT", "elapsed_s": 136.87801714600027, "sim_s": 141.9, "robot": "robot1", "station": "shelf1"}
+{"phase": "MOVEMENT", "elapsed_s": 136.87931047700022, "sim_s": 141.9, "robot": "robot3", "station": "shelf5"}
+{"phase": "APPROACH", "elapsed_s": 168.3490970920002, "sim_s": 172.5, "robot": "robot2", "attempt": 1, "clearance_m": 0.2}
+{"phase": "CLOSE_GRIPPER", "elapsed_s": 173.54923186600035, "sim_s": 177.60000000000002, "robot": "robot2", "attempt": 1, "gripper_xyz": [1.6735, 3.9296, 0.9799]}
+{"phase": "PAYLOAD_ATTACHED", "elapsed_s": 175.627272575, "sim_s": 179.70000000000002, "robot": "robot2", "grasped_model": "stock_shelf2"}
+{"phase": "LIFT", "elapsed_s": 175.68478464200007, "sim_s": 179.8, "robot": "robot2"}
+{"phase": "CARRY", "elapsed_s": 181.267797772, "sim_s": 185.3, "robot": "robot2", "lift_m": 0.1175307903777989}
+{"phase": "CARRY_PLAN", "elapsed_s": 181.33323238699995, "sim_s": 185.4, "robot": "robot2", "candidate": 0, "target": [1.3229270183460844, 4.112335237605292, 1.18]}
+{"phase": "CARRY_READY", "elapsed_s": 186.2866825240003, "sim_s": 190.3, "robot": "robot2", "candidate": 0, "target": [1.3229270183460844, 4.112335237605292, 1.18], "rejected": []}
+{"phase": "SCHEDULED", "elapsed_s": 186.288417106, "sim_s": 190.3, "robot": "robot2", "station": "B", "windows": [], "launch_s": 190.3, "key": "98f902353d568dec67d1"}
+{"phase": "RESERVED", "elapsed_s": 186.28954933700015, "sim_s": 190.3, "robot": "robot2", "station": "B", "path": [[0.977542312336277, 3.9995373669845975], [-7.405, 0.905], [-7.73, 0.0], [-7.380000000000001, 0.0]], "wait_wall_s": 0.002}
+{"phase": "DRIVE", "elapsed_s": 186.29101898, "sim_s": 190.3, "robot": "robot2", "target": "B"}
+{"phase": "MOVEMENT", "elapsed_s": 186.4686912960001, "sim_s": 190.5, "robot": "robot2", "station": "B"}
+{"phase": "OBSERVE", "elapsed_s": 191.41059154599998, "sim_s": 195.4, "robot": "robot1", "shelf": "shelf1", "output": "~/warehouse_ws/evidence/v2/deliver_di332lia/run/mission/deliveries/robot1"}
+{"phase": "OBSERVE", "elapsed_s": 194.56535597000038, "sim_s": 198.5, "robot": "robot3", "shelf": "shelf5", "output": "~/warehouse_ws/evidence/v2/deliver_di332lia/run/mission/deliveries/robot3"}
+{"phase": "BOX_LOCATED", "elapsed_s": 195.14178000000038, "sim_s": 199.0, "robot": "robot1", "frames": 4, "device": "cuda", "confidence": 0.972, "xyz": [-2.7162, 4.0615, 0.78]}
+{"phase": "PICK", "elapsed_s": 195.14469779399997, "sim_s": 199.0, "robot": "robot1", "shelf": "shelf1"}
+{"phase": "PREGRASP", "elapsed_s": 197.24887737400013, "sim_s": 201.10000000000002, "robot": "robot1", "attempt": 1, "yaw_rad": 1.571}
+{"phase": "BOX_LOCATED", "elapsed_s": 198.11483240799998, "sim_s": 202.0, "robot": "robot3", "frames": 4, "device": "cuda", "confidence": 0.959, "xyz": [1.7173, -0.1048, 0.78]}
+{"phase": "PICK", "elapsed_s": 198.11540027900037, "sim_s": 202.0, "robot": "robot3", "shelf": "shelf5"}
+{"phase": "PREGRASP", "elapsed_s": 200.2042936470002, "sim_s": 204.0, "robot": "robot3", "attempt": 1, "yaw_rad": 1.571}
+{"phase": "APPROACH", "elapsed_s": 231.44683463599995, "sim_s": 235.00000000000003, "robot": "robot1", "attempt": 1, "clearance_m": 0.2}
+{"phase": "CLOSE_GRIPPER", "elapsed_s": 237.12131122500023, "sim_s": 240.60000000000002, "robot": "robot1", "attempt": 1, "gripper_xyz": [-2.7144, 4.0613, 0.9799]}
+{"phase": "PAYLOAD_ATTACHED", "elapsed_s": 239.19881954500033, "sim_s": 242.70000000000002, "robot": "robot1", "grasped_model": "stock_shelf1"}
+{"phase": "LIFT", "elapsed_s": 239.24179227500008, "sim_s": 242.70000000000002, "robot": "robot1"}
+{"phase": "CARRY", "elapsed_s": 244.70579771500024, "sim_s": 248.10000000000002, "robot": "robot1", "lift_m": 0.11757254415135099}
+{"phase": "CARRY_PLAN", "elapsed_s": 244.77270976199998, "sim_s": 248.20000000000002, "robot": "robot1", "candidate": 0, "target": [-3.079149569306374, 4.109679303081071, 1.18]}
+{"phase": "APPROACH", "elapsed_s": 246.30331150700022, "sim_s": 249.70000000000002, "robot": "robot3", "attempt": 1, "clearance_m": 0.2}
+{"phase": "CLOSE_GRIPPER", "elapsed_s": 251.79049509000015, "sim_s": 255.10000000000002, "robot": "robot3", "attempt": 1, "gripper_xyz": [1.7167, -0.106, 0.9799]}
+{"phase": "PAYLOAD_ATTACHED", "elapsed_s": 253.86499592300015, "sim_s": 257.2, "robot": "robot3", "grasped_model": "stock_shelf5"}
+{"phase": "LIFT", "elapsed_s": 253.90847325599998, "sim_s": 257.2, "robot": "robot3"}
+{"phase": "CARRY_READY", "elapsed_s": 256.1864922640002, "sim_s": 259.5, "robot": "robot1", "candidate": 0, "target": [-3.079149569306374, 4.109679303081071, 1.18], "rejected": []}
+{"phase": "SCHEDULED", "elapsed_s": 256.18787443600013, "sim_s": 259.5, "robot": "robot1", "station": "C", "windows": [], "launch_s": 259.5, "key": "9e4490c2c9cb46952027"}
+{"phase": "RESERVED", "elapsed_s": 256.18819476700037, "sim_s": 259.5, "robot": "robot1", "station": "C", "path": [[-3.425517932581048, 3.998292674762722], [-5.3950000000000005, 3.0949999999999998], [-7.405, 3.0949999999999998], [-7.73, 4.0], [-7.380000000000001, 4.0]], "wait_wall_s": 0.001}
+{"phase": "DRIVE", "elapsed_s": 256.18871441600004, "sim_s": 259.5, "robot": "robot1", "target": "C"}
+{"phase": "MOVEMENT", "elapsed_s": 256.3701941200002, "sim_s": 259.7, "robot": "robot1", "station": "C"}
+{"phase": "PLACE", "elapsed_s": 257.89700042699997, "sim_s": 261.2, "robot": "robot2", "station": "B"}
+{"phase": "PREPLACE", "elapsed_s": 257.9265708990001, "sim_s": 261.2, "robot": "robot2"}
+{"phase": "CARRY", "elapsed_s": 259.4275009510002, "sim_s": 262.7, "robot": "robot3", "lift_m": 0.1189556590838926}
+{"phase": "CARRY_PLAN", "elapsed_s": 259.51269770900035, "sim_s": 262.7, "robot": "robot3", "candidate": 0, "target": [1.3205242991717976, 0.10805945985841912, 1.18]}
+{"phase": "LOWER", "elapsed_s": 262.5226000580001, "sim_s": 265.7, "robot": "robot2"}
+{"phase": "CARRY_READY", "elapsed_s": 265.06422581800007, "sim_s": 268.2, "robot": "robot3", "candidate": 0, "target": [1.3205242991717976, 0.10805945985841912, 1.18], "rejected": []}
+{"phase": "SCHEDULED", "elapsed_s": 265.06583017599996, "sim_s": 268.2, "robot": "robot3", "station": "A", "windows": [], "launch_s": 268.2, "key": "d44c2d6b443547952acd"}
+{"phase": "RESERVED", "elapsed_s": 265.066136334, "sim_s": 268.2, "robot": "robot3", "station": "A", "path": [[0.9750950184274023, -0.005285664355902497], [-7.405, -3.0949999999999998], [-7.73, -4.0], [-7.380000000000001, -4.0]], "wait_wall_s": 0.001}
+{"phase": "DRIVE", "elapsed_s": 265.0666394750001, "sim_s": 268.2, "robot": "robot3", "target": "A"}
+{"phase": "MOVEMENT", "elapsed_s": 265.2023833530002, "sim_s": 268.40000000000003, "robot": "robot3", "station": "A"}
+{"phase": "RELEASE", "elapsed_s": 267.8552981810003, "sim_s": 271.0, "robot": "robot2"}
+{"phase": "PAYLOAD_RELEASED", "elapsed_s": 269.9766876880003, "sim_s": 273.1, "robot": "robot2", "position": [-6.69, 0.0, 0.78]}
+{"phase": "RELEASE_SCENE_VERIFIED", "elapsed_s": 270.07985535000034, "sim_s": 273.2, "robot": "robot2", "object": "stock_shelf2", "frame": "course_map", "planning_frame": "base_footprint", "position": [-6.6885, 0.0014, 0.78], "attached": []}
+{"phase": "CLEAR_RELEASED_OBJECT", "elapsed_s": 270.78294655200034, "sim_s": 273.90000000000003, "robot": "robot2"}
+{"phase": "RETRACT_ARM", "elapsed_s": 278.414036699, "sim_s": 281.40000000000003, "robot": "robot2"}
+{"phase": "CARRY_PLAN", "elapsed_s": 278.47656630200026, "sim_s": 281.5, "robot": "robot2", "candidate": 0, "target": [-7.053257915816293, 0.09743359844552314, 1.18]}
+{"phase": "CARRY_READY", "elapsed_s": 283.233420261, "sim_s": 286.20000000000005, "robot": "robot2", "candidate": 0, "target": [-7.053257915816293, 0.09743359844552314, 1.18], "rejected": []}
+{"phase": "STOW_ARM", "elapsed_s": 283.23407903199995, "sim_s": 286.20000000000005, "robot": "robot2"}
+{"phase": "PLACE", "elapsed_s": 312.8038095940001, "sim_s": 315.40000000000003, "robot": "robot1", "station": "C"}
+{"phase": "PREPLACE", "elapsed_s": 312.83441395299997, "sim_s": 315.40000000000003, "robot": "robot1"}
+{"phase": "RELEASE_SCENE_VERIFIED", "elapsed_s": 316.62012562400014, "sim_s": 319.1, "robot": "robot2", "object": "stock_shelf2", "frame": "course_map", "planning_frame": "base_footprint", "position": [-6.689, 0.001, 0.78], "attached": []}
+{"phase": "DELIVERED", "elapsed_s": 316.64166457400006, "sim_s": 319.1, "robot": "robot2", "station": "B", "lift_m": 0.118, "error_m": 0.008, "position": [-6.698, 0.001, 0.78], "static_contacts": 0}
+{"phase": "LOWER", "elapsed_s": 321.6061399780001, "sim_s": 324.1, "robot": "robot1"}
+{"phase": "RELEASE", "elapsed_s": 326.3358600900001, "sim_s": 328.70000000000005, "robot": "robot1"}
+{"phase": "PAYLOAD_RELEASED", "elapsed_s": 328.4644125, "sim_s": 330.8, "robot": "robot1", "position": [-6.69, 4.0, 0.78]}
+{"phase": "RELEASE_SCENE_VERIFIED", "elapsed_s": 328.5682990340001, "sim_s": 330.90000000000003, "robot": "robot1", "object": "stock_shelf1", "frame": "course_map", "planning_frame": "base_footprint", "position": [-6.6911, 4.0, 0.78], "attached": []}
+{"phase": "CLEAR_RELEASED_OBJECT", "elapsed_s": 329.27004713600036, "sim_s": 331.6, "robot": "robot1"}
+{"phase": "RETRACT_ARM", "elapsed_s": 336.1717530430001, "sim_s": 338.5, "robot": "robot1"}
+{"phase": "CARRY_PLAN", "elapsed_s": 336.23630236400004, "sim_s": 338.5, "robot": "robot1", "candidate": 0, "target": [-7.055215044666608, 4.113290216251303, 1.18]}
+{"phase": "PLACE", "elapsed_s": 337.0632006420001, "sim_s": 339.40000000000003, "robot": "robot3", "station": "A"}
+{"phase": "PREPLACE", "elapsed_s": 337.0935151140002, "sim_s": 339.40000000000003, "robot": "robot3"}
+{"phase": "CARRY_READY", "elapsed_s": 341.117190723, "sim_s": 343.40000000000003, "robot": "robot1", "candidate": 0, "target": [-7.055215044666608, 4.113290216251303, 1.18], "rejected": []}
+{"phase": "STOW_ARM", "elapsed_s": 341.1178195560001, "sim_s": 343.40000000000003, "robot": "robot1"}
+{"phase": "LOWER", "elapsed_s": 341.4500559770004, "sim_s": 343.70000000000005, "robot": "robot3"}
+{"phase": "RELEASE", "elapsed_s": 346.11065744200005, "sim_s": 348.3, "robot": "robot3"}
+{"phase": "PAYLOAD_RELEASED", "elapsed_s": 348.20434075699995, "sim_s": 350.40000000000003, "robot": "robot3", "position": [-6.69, -4.0, 0.78]}
+{"phase": "RELEASE_SCENE_VERIFIED", "elapsed_s": 348.3078415580003, "sim_s": 350.5, "robot": "robot3", "object": "stock_shelf5", "frame": "course_map", "planning_frame": "base_footprint", "position": [-6.6901, -3.9992, 0.78], "attached": []}
+{"phase": "CLEAR_RELEASED_OBJECT", "elapsed_s": 349.0096636500002, "sim_s": 351.20000000000005, "robot": "robot3"}
+{"phase": "RETRACT_ARM", "elapsed_s": 356.795349946, "sim_s": 358.90000000000003, "robot": "robot3"}
+{"phase": "CARRY_PLAN", "elapsed_s": 356.858478911, "sim_s": 359.0, "robot": "robot3", "candidate": 0, "target": [-7.049636863178328, -3.908412943104223, 1.18]}
+{"phase": "RELEASE_SCENE_VERIFIED", "elapsed_s": 361.01248012800033, "sim_s": 363.1, "robot": "robot1", "object": "stock_shelf1", "frame": "course_map", "planning_frame": "base_footprint", "position": [-6.6909, 4.0004, 0.78], "attached": []}
+{"phase": "DELIVERED", "elapsed_s": 361.0338962300002, "sim_s": 363.1, "robot": "robot1", "station": "C", "lift_m": 0.118, "error_m": 0.008, "position": [-6.698, 4.001, 0.78], "static_contacts": 0}
+{"phase": "CARRY_READY", "elapsed_s": 361.4563622180003, "sim_s": 363.6, "robot": "robot3", "candidate": 0, "target": [-7.049636863178328, -3.908412943104223, 1.18], "rejected": []}
+{"phase": "STOW_ARM", "elapsed_s": 361.4572715260001, "sim_s": 363.6, "robot": "robot3"}
+{"phase": "RELEASE_SCENE_VERIFIED", "elapsed_s": 387.6476730110003, "sim_s": 389.6, "robot": "robot3", "object": "stock_shelf5", "frame": "course_map", "planning_frame": "base_footprint", "position": [-6.6906, -3.9996, 0.78], "attached": []}
+{"phase": "DELIVERED", "elapsed_s": 387.66918294100014, "sim_s": 389.6, "robot": "robot3", "station": "A", "lift_m": 0.119, "error_m": 0.002, "position": [-6.69, -4.002, 0.78], "static_contacts": 0}
+{"phase": "ORDERS_CLOSED", "elapsed_s": 387.70402696200017, "sim_s": 389.6, "order_ids": {"B": "initial-B", "A": "demo-A", "C": "demo-C"}}
+{"phase": "MISSION_DONE", "elapsed_s": 387.7047614820003, "sim_s": 389.6, "mode": "deliver", "traffic": "timed", "success": true, "error": null, "deliveries": {"robot2": {"order": ["shelf2", "B"], "phase": "DELIVERED", "receipt": {"station": "B", "lift_m": 0.118, "error_m": 0.008, "position": [-6.698, 0.001, 0.78], "static_contacts": 0}}, "robot3": {"order": ["shelf5", "A"], "phase": "DELIVERED", "receipt": {"station": "A", "lift_m": 0.119, "error_m": 0.002, "position": [-6.69, -4.002, 0.78], "static_contacts": 0}}, "robot1": {"order": ["shelf1", "C"], "phase": "DELIVERED", "receipt": {"station": "C", "lift_m": 0.118, "error_m": 0.008, "position": [-6.698, 4.001, 0.78], "static_contacts": 0}}}, "online": true, "initial_zones": ["B"], "tracking": "rule", "road_blocks": 0, "contacts": {"robot_contact_steps": 0, "robot_collision_events": 0, "static_obstacle_collision_events": 0}, "duration_sim_s": 380.20000000000005}

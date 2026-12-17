@@ -1,0 +1,82 @@
+[
+  {
+    "instruction": "五号架的纸箱搬到B台；一号架送往C台；二号架送去A台。",
+    "expected": "shelf5:B,shelf1:C,shelf2:A"
+  },
+  {
+    "instruction": "货架4的纸箱送A区，货架6的纸箱送C区，货架3的纸箱送B区",
+    "expected": "shelf4:A,shelf6:C,shelf3:B"
+  },
+  {
+    "instruction": "把３号货架的纸箱配送到Ａ区，４号货架运往Ｂ区，６号货架的箱子送到Ｃ区",
+    "expected": "shelf3:A,shelf4:B,shelf6:C"
+  },
+  {
+    "instruction": "请把六号货架的纸箱送去B区，三号架搬往C区，四号架请送A区",
+    "expected": "shelf6:B,shelf3:C,shelf4:A"
+  },
+  {
+    "instruction": "二号架送到C分拣台，五号架送到A分拣台，一号架送到B分拣台",
+    "expected": "shelf2:C,shelf5:A,shelf1:B"
+  },
+  {
+    "instruction": "shelf2 送到A区，shelf4 的箱子送到C区，shelf5 送往B区",
+    "expected": "shelf2:A,shelf4:C,shelf5:B"
+  },
+  {
+    "instruction": "不要把一号架送A区，二号架送B区，三号架送C区",
+    "expected": null
+  },
+  {
+    "instruction": "一号架送A区，二号架送A区，三号架送C区",
+    "expected": null
+  },
+  {
+    "instruction": "水瓶从一号架送A区，二号架的纸箱送B区，三号架送C区",
+    "expected": null
+  },
+  {
+    "instruction": "一号架送A区或B区，二号架送B区，三号架送C区",
+    "expected": null
+  },
+  {
+    "instruction": "把六号架的纸箱运到A台，三号架的箱子搬到B台，二号架的纸盒送C台",
+    "expected": "shelf6:A,shelf3:B,shelf2:C"
+  },
+  {
+    "instruction": "请将货架1上的纸箱配送到B区；货架2上的送C区；货架6上的送A区",
+    "expected": "shelf1:B,shelf2:C,shelf6:A"
+  },
+  {
+    "instruction": "把二号架的箱子送往C区，四号架的纸箱运往A区，六号架搬到B区",
+    "expected": "shelf2:C,shelf4:A,shelf6:B"
+  },
+  {
+    "instruction": "1号货架送B区，3号货架送C区，5号货架送A区",
+    "expected": "shelf1:B,shelf3:C,shelf5:A"
+  },
+  {
+    "instruction": "六号架送C区，五号架送B区，四号架送A区",
+    "expected": "shelf6:C,shelf5:B,shelf4:A"
+  },
+  {
+    "instruction": "从货架3搬纸箱到C区，货架1送A区，货架2送B区",
+    "expected": "shelf3:C,shelf1:A,shelf2:B"
+  },
+  {
+    "instruction": "一号架送A区，一号架送B区，五号架送C区",
+    "expected": null
+  },
+  {
+    "instruction": "一号架送A区，二号架送B区，五号架送一下",
+    "expected": null
+  },
+  {
+    "instruction": "七号架送A区，二号架送B区，五号架送C区",
+    "expected": null
+  },
+  {
+    "instruction": "一号架送A区，二号架送B区",
+    "expected": null
+  }
+]

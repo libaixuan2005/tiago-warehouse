@@ -1,0 +1,36 @@
+# 园区自主巡检任务配置
+#
+# 用法：由 launch 文件以 parameters 传入，无需改代码即可调整任务。
+#   ros2 launch course_ugv park_patrol.launch.py
+#
+# 说明：waypoints 为扁平数组，按 [x, y, yaw,  x, y, yaw, ...] 排列（map 坐标系）。
+#       默认值对应 park_world.sdf 的菱形环线；换成 turtlebot3 官方世界时请重新测量。
+
+/park_patrol:
+  ros__parameters:
+    # 巡逻航点（map 坐标系，单位 m / rad）
+    waypoints: [0.0, 6.0, 0.0,
+                6.0, 0.0, -1.5708,
+                0.0, -6.0, 3.1416,
+                -6.0, 0.0, 1.5708]
+    # 巡逻圈数；0 表示无限循环
+    loops: 2
+    # 检测到目标后的反应时长（秒）
+    react_seconds: 3.0
+    # 触发反应的类别白名单；空列表 [] 表示"任意类别都反应"
+    target_classes: ['person']
+    # 上报话题名
+    report_topic: '/report'
+    # 巡逻结束后是否返回首个航点
+    return_home: true
+    # 单次导航超时（秒），超时则跳过该航点并记录，避免任务卡死
+    waypoint_timeout: 90.0
+
+/park_patrol_report:
+  ros__parameters:
+    # 订阅的上报话题（需与 /park_patrol 的 report_topic 一致）
+    report_topic: '/report'
+    # 上报记录落盘路径（支持 ~ 展开）
+    csv_path: '~/park_patrol_reports.csv'
+    # 是否在终端打印收到的上报
+    verbose: true

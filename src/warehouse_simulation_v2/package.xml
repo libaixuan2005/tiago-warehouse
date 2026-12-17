@@ -1,0 +1,36 @@
+<?xml version="1.0"?>
+<package format="3">
+  <name>warehouse_simulation_v2</name>
+  <version>0.1.0</version>
+  <description>warehouse_simulation_v2 for multi-robot warehouse inspection and delivery.</description>
+  <maintainer email="libaixuan@todo.todo">libaixuan</maintainer>
+  <license>TODO: License declaration</license>
+  <buildtool_depend>ament_cmake</buildtool_depend>
+  <buildtool_depend>ament_cmake_python</buildtool_depend>
+  <build_depend>gazebo_dev</build_depend>
+  <exec_depend>warehouse_simulation</exec_depend>
+  <exec_depend>warehouse_scheduler</exec_depend>
+  <exec_depend>warehouse_perception</exec_depend>
+  <exec_depend>warehouse_planning</exec_depend>
+  <exec_depend>ament_index_python</exec_depend>
+  <exec_depend>rclpy</exec_depend>
+  <exec_depend>geometry_msgs</exec_depend>
+  <exec_depend>std_msgs</exec_depend>
+  <exec_depend>sensor_msgs</exec_depend>
+  <exec_depend>nav_msgs</exec_depend>
+  <exec_depend>tf2_ros</exec_depend>
+  <depend>gazebo_ros</depend>
+  <depend>std_srvs</depend>
+  <exec_depend>gazebo_msgs</exec_depend>
+  <exec_depend>launch</exec_depend>
+  <exec_depend>launch_ros</exec_depend>
+  <exec_depend>course_warehouse</exec_depend>
+  <exec_depend>course_tiago</exec_depend>
+  <exec_depend>warehouse_grasp_sim</exec_depend>
+  <exec_depend>moveit_configs_utils</exec_depend>
+  <exec_depend>moveit_msgs</exec_depend>
+  <exec_depend>moveit_ros_move_group</exec_depend>
+  <test_depend>ament_cmake_pytest</test_depend>
+  <test_depend>python3-pykdl</test_depend>
+  <export><build_type>ament_cmake</build_type></export>
+</package>

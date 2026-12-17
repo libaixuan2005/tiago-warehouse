@@ -1,0 +1,50 @@
+{
+  "passed": true,
+  "seed": 42,
+  "mode": "audit",
+  "roadblock": {
+    "passed": true,
+    "stage": "brief",
+    "robot": "robot1",
+    "station": "shelf1",
+    "arrived": true,
+    "rerouted": false,
+    "request_to_remove_reply_s": 0.6,
+    "stop_to_resume_s": 0.3
+  },
+  "expected": [
+    "shelf1",
+    "shelf2",
+    "shelf5"
+  ],
+  "detected": [
+    "shelf1",
+    "shelf2",
+    "shelf5"
+  ],
+  "empty": [
+    "shelf3",
+    "shelf4",
+    "shelf6",
+    "shelf7",
+    "shelf8",
+    "shelf9"
+  ],
+  "missed": [],
+  "unexpected": [],
+  "unresolved": [],
+  "observations_match": true,
+  "spawn_xy_error_mm": {
+    "shelf1": 2.21,
+    "shelf2": 2.33,
+    "shelf5": 2.44
+  },
+  "contacts": {
+    "robot_contact_steps": 0,
+    "robot_collision_events": 0,
+    "static_obstacle_collision_events": 0
+  },
+  "audit_sim_s": 121.5,
+  "total_sim_s": 121.5,
+  "delivered": []
+}

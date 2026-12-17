@@ -1,0 +1,143 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<sdf version="1.6">
+  <!-- 所有零件都用货架自己的坐标系。整座货架的位置在 world 的 include 中指定。 -->
+  <model name="warehouse_shelf">
+    <static>true</static>
+    <link name="frame">
+      <!-- 中层取货板。中心高度 0.72 m，厚度 0.04 m，上表面为 0.74 m。 -->
+      <collision name="deck_collision">
+        <pose>0 0 0.72 0 0 0</pose>
+        <geometry><box><size>1 0.8 0.04</size></box></geometry>
+      </collision>
+      <visual name="deck_visual">
+        <pose>0 0 0.72 0 0 0</pose>
+        <geometry><box><size>1 0.8 0.04</size></box></geometry>
+        <material>
+          <ambient>0.55 0.43 0.28 1</ambient>
+          <diffuse>0.55 0.43 0.28 1</diffuse>
+        </material>
+      </visual>
+
+      <!-- 下层板 -->
+      <collision name="bottom_collision">
+        <pose>0 0 0.20 0 0 0</pose>
+        <geometry><box><size>1 0.8 0.035</size></box></geometry>
+      </collision>
+      <visual name="bottom_visual">
+        <pose>0 0 0.20 0 0 0</pose>
+        <geometry><box><size>1 0.8 0.035</size></box></geometry>
+        <material>
+          <ambient>0.48 0.39 0.29 1</ambient>
+          <diffuse>0.48 0.39 0.29 1</diffuse>
+        </material>
+      </visual>
+
+      <!-- 上层板 -->
+      <collision name="upper_collision">
+        <pose>0 0 1.63 0 0 0</pose>
+        <geometry><box><size>1 0.8 0.035</size></box></geometry>
+      </collision>
+      <visual name="upper_visual">
+        <pose>0 0 1.63 0 0 0</pose>
+        <geometry><box><size>1 0.8 0.035</size></box></geometry>
+        <material>
+          <ambient>0.48 0.39 0.29 1</ambient>
+          <diffuse>0.48 0.39 0.29 1</diffuse>
+        </material>
+      </visual>
+
+      <!-- 四根蓝色立柱。各自的底面都落在 z = 0。 -->
+      <collision name="post_1_collision">
+        <pose>0.46 0.36 0.825 0 0 0</pose>
+        <geometry><box><size>0.04 0.04 1.65</size></box></geometry>
+      </collision>
+      <visual name="post_1_visual">
+        <pose>0.46 0.36 0.825 0 0 0</pose>
+        <geometry><box><size>0.04 0.04 1.65</size></box></geometry>
+        <material>
+          <ambient>0.09 0.26 0.46 1</ambient>
+          <diffuse>0.09 0.26 0.46 1</diffuse>
+        </material>
+      </visual>
+
+      <collision name="post_2_collision">
+        <pose>0.46 -0.36 0.825 0 0 0</pose>
+        <geometry><box><size>0.04 0.04 1.65</size></box></geometry>
+      </collision>
+      <visual name="post_2_visual">
+        <pose>0.46 -0.36 0.825 0 0 0</pose>
+        <geometry><box><size>0.04 0.04 1.65</size></box></geometry>
+        <material>
+          <ambient>0.09 0.26 0.46 1</ambient>
+          <diffuse>0.09 0.26 0.46 1</diffuse>
+        </material>
+      </visual>
+
+      <collision name="post_3_collision">
+        <pose>-0.46 0.36 0.825 0 0 0</pose>
+        <geometry><box><size>0.04 0.04 1.65</size></box></geometry>
+      </collision>
+      <visual name="post_3_visual">
+        <pose>-0.46 0.36 0.825 0 0 0</pose>
+        <geometry><box><size>0.04 0.04 1.65</size></box></geometry>
+        <material>
+          <ambient>0.09 0.26 0.46 1</ambient>
+          <diffuse>0.09 0.26 0.46 1</diffuse>
+        </material>
+      </visual>
+
+      <collision name="post_4_collision">
+        <pose>-0.46 -0.36 0.825 0 0 0</pose>
+        <geometry><box><size>0.04 0.04 1.65</size></box></geometry>
+      </collision>
+      <visual name="post_4_visual">
+        <pose>-0.46 -0.36 0.825 0 0 0</pose>
+        <geometry><box><size>0.04 0.04 1.65</size></box></geometry>
+        <material>
+          <ambient>0.09 0.26 0.46 1</ambient>
+          <diffuse>0.09 0.26 0.46 1</diffuse>
+        </material>
+      </visual>
+
+      <!-- 背板在 +X 一侧，机器人从 -X 一侧接近。 -->
+      <collision name="back_collision">
+        <pose>0.488 0 0.82 0 0 0</pose>
+        <geometry><box><size>0.024 0.8 1.64</size></box></geometry>
+      </collision>
+      <visual name="back_visual">
+        <pose>0.488 0 0.82 0 0 0</pose>
+        <geometry><box><size>0.024 0.8 1.64</size></box></geometry>
+        <material>
+          <ambient>0.36 0.42 0.49 1</ambient>
+          <diffuse>0.36 0.42 0.49 1</diffuse>
+        </material>
+      </visual>
+
+      <!-- 三道橙色前沿标记帮助从远处区分取货面。它们只负责显示。 -->
+      <visual name="bottom_trim">
+        <pose>-0.5005 0 0.20 0 0 0</pose>
+        <geometry><box><size>0.001 0.796 0.03</size></box></geometry>
+        <material>
+          <ambient>0.95 0.36 0.06 1</ambient>
+          <diffuse>0.95 0.36 0.06 1</diffuse>
+        </material>
+      </visual>
+      <visual name="deck_trim">
+        <pose>-0.5005 0 0.72 0 0 0</pose>
+        <geometry><box><size>0.001 0.796 0.03</size></box></geometry>
+        <material>
+          <ambient>0.95 0.36 0.06 1</ambient>
+          <diffuse>0.95 0.36 0.06 1</diffuse>
+        </material>
+      </visual>
+      <visual name="upper_trim">
+        <pose>-0.5005 0 1.63 0 0 0</pose>
+        <geometry><box><size>0.001 0.796 0.03</size></box></geometry>
+        <material>
+          <ambient>0.95 0.36 0.06 1</ambient>
+          <diffuse>0.95 0.36 0.06 1</diffuse>
+        </material>
+      </visual>
+    </link>
+  </model>
+</sdf>

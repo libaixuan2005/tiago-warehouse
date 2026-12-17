@@ -1,0 +1,10 @@
+<?xml version="1.0"?>
+<package format="3">
+  <name>course_grasp_sim</name><version>1.0.0</version>
+  <description>Explicit idealized grasp constraint for the TIAGo course simulation.</description>
+  <maintainer email="student@example.com">Course Project</maintainer><license>MIT</license>
+  <buildtool_depend>ament_cmake</buildtool_depend>
+  <depend>gazebo_dev</depend><depend>gazebo_ros</depend><depend>rclcpp</depend>
+  <depend>std_msgs</depend><depend>std_srvs</depend>
+  <export><build_type>ament_cmake</build_type></export>
+</package>

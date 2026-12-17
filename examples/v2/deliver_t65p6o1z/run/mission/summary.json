@@ -1,0 +1,67 @@
+{
+  "mode": "deliver",
+  "success": true,
+  "error": null,
+  "deliveries": {
+    "robot1": {
+      "order": [
+        "shelf7",
+        "A"
+      ],
+      "phase": "DELIVERED",
+      "receipt": {
+        "station": "A",
+        "lift_m": 0.119,
+        "error_m": 0.001,
+        "position": [
+          -6.689,
+          -4.001,
+          0.78
+        ],
+        "static_contacts": 0
+      }
+    },
+    "robot3": {
+      "order": [
+        "shelf8",
+        "B"
+      ],
+      "phase": "DELIVERED",
+      "receipt": {
+        "station": "B",
+        "lift_m": 0.119,
+        "error_m": 0.0,
+        "position": [
+          -6.69,
+          -0.0,
+          0.78
+        ],
+        "static_contacts": 0
+      }
+    },
+    "robot2": {
+      "order": [
+        "shelf1",
+        "C"
+      ],
+      "phase": "DELIVERED",
+      "receipt": {
+        "station": "C",
+        "lift_m": 0.12,
+        "error_m": 0.002,
+        "position": [
+          -6.691,
+          3.999,
+          0.78
+        ],
+        "static_contacts": 0
+      }
+    }
+  },
+  "contacts": {
+    "robot_contact_steps": 0,
+    "robot_collision_events": 0,
+    "static_obstacle_collision_events": 0
+  },
+  "duration_sim_s": 363.3
+}

@@ -1,0 +1,63 @@
+﻿取货点,分拣台,经过时间（秒）,来源,事件,参数
+shelf3,B,0.0,robot1_delivery,INITIALIZING,
+shelf3,B,0.96,robot1_delivery,DRIVE,target=shelf3
+shelf3,B,0.96,warehouse_navigation,WAITING,shelf3 等待里程计、激光匹配和底盘停稳
+shelf3,B,1.01,warehouse_navigation,PLANNED,"shelf3 (-2.20,-0.00) -> (-2.15,1.80) -> (-1.80,1.80)"
+shelf3,B,1.01,warehouse_navigation,MOVING,shelf3 沿规划路径行驶
+shelf3,B,27.91,warehouse_navigation,ARRIVED,"shelf3 已停稳，定位 (-1.822, 1.800)，误差 0.022 m"
+shelf3,B,27.91,robot1_delivery,PICK,shelf=shelf3
+shelf3,B,30.04,robot1_delivery,PREGRASP,
+shelf3,B,64.21,robot1_delivery,APPROACH,
+shelf3,B,69.34,robot1_delivery,CLOSE_GRIPPER,
+shelf3,B,71.42,robot1_delivery,PAYLOAD_ATTACHED,grasped_model=stock_box
+shelf3,B,71.48,robot1_delivery,LIFT,
+shelf3,B,76.86,robot1_delivery,CARRY,lift_m=0.11867134443883898
+shelf3,B,76.93,robot1_delivery,CARRY_PLAN,"candidate=0 target=[-1.4771523569914984, 1.915536059921934, 1.18]"
+shelf3,B,81.79,robot1_delivery,CARRY_READY,"candidate=0 target=[-1.4771523569914984, 1.915536059921934, 1.18] rejected=[]"
+shelf3,B,81.79,robot1_delivery,DRIVE,target=B
+shelf3,B,81.79,warehouse_navigation,WAITING,B 等待里程计、激光匹配和底盘停稳
+shelf3,B,81.94,warehouse_navigation,PLANNED,"B (-1.82,1.80) -> (-4.56,0.84) -> (-4.93,0.00) -> (-4.58,0.00)"
+shelf3,B,81.94,warehouse_navigation,MOVING,B 沿规划路径行驶
+shelf3,B,126.98,warehouse_navigation,ARRIVED,"B 已停稳，定位 (-4.602, -0.001)，误差 0.022 m"
+shelf3,B,126.99,robot1_delivery,PLACE,station=B
+shelf3,B,127.02,robot1_delivery,PREPLACE,
+shelf3,B,132.06,robot1_delivery,LOWER,
+shelf3,B,137.25,robot1_delivery,RELEASE,
+shelf3,B,139.32,robot1_delivery,PAYLOAD_RELEASED,"position=[-3.89, 0.0, 0.78]"
+shelf3,B,140.04,robot1_delivery,CLEAR_RELEASED_OBJECT,
+shelf3,B,147.1,robot1_delivery,RETRACT_ARM,
+shelf3,B,147.16,robot1_delivery,CARRY_PLAN,"candidate=0 target=[-4.251933340504952, 0.09901572213493853, 1.18]"
+shelf3,B,152.14,robot1_delivery,CARRY_READY,"candidate=0 target=[-4.251933340504952, 0.09901572213493853, 1.18] rejected=[]"
+shelf3,B,152.14,robot1_delivery,STOW_ARM,
+shelf3,B,173.82,robot1_delivery,DELIVERED,"station=B lift_m=0.119 error_m=0.0 position=[-3.89, 0.0, 0.78] static_contacts=0"
+shelf1,C,0.0,robot1_delivery,INITIALIZING,
+shelf1,C,0.96,robot1_delivery,DRIVE,target=shelf1
+shelf1,C,0.96,warehouse_navigation,WAITING,shelf1 等待里程计、激光匹配和底盘停稳
+shelf1,C,1.06,warehouse_navigation,PLANNED,"shelf1 (-2.20,-0.00) -> (0.08,0.92) -> (0.40,1.24) -> (0.65,1.80) -> (1.00,1.80)"
+shelf1,C,1.06,warehouse_navigation,MOVING,shelf1 沿规划路径行驶
+shelf1,C,40.45,warehouse_navigation,ARRIVED,"shelf1 已停稳，定位 (0.977, 1.800)，误差 0.023 m"
+shelf1,C,40.47,robot1_delivery,PICK,shelf=shelf1
+shelf1,C,42.58,robot1_delivery,PREGRASP,
+shelf1,C,73.92,robot1_delivery,APPROACH,
+shelf1,C,78.97,robot1_delivery,CLOSE_GRIPPER,
+shelf1,C,81.06,robot1_delivery,PAYLOAD_ATTACHED,grasped_model=stock_box
+shelf1,C,81.11,robot1_delivery,LIFT,
+shelf1,C,86.72,robot1_delivery,CARRY,lift_m=0.11886024802972661
+shelf1,C,86.78,robot1_delivery,CARRY_PLAN,"candidate=0 target=[1.3264741436508503, 1.9004959420190732, 1.18]"
+shelf1,C,91.25,robot1_delivery,CARRY_READY,"candidate=0 target=[1.3264741436508503, 1.9004959420190732, 1.18] rejected=[]"
+shelf1,C,91.25,robot1_delivery,DRIVE,target=C
+shelf1,C,91.25,warehouse_navigation,WAITING,C 等待里程计、激光匹配和底盘停稳
+shelf1,C,91.67,warehouse_navigation,PLANNED,"C (0.98,1.80) -> (0.08,0.92) -> (-1.84,0.92) -> (-4.56,1.56) -> (-4.93,2.40) -> (-4.58,2.40)"
+shelf1,C,91.67,warehouse_navigation,MOVING,C 沿规划路径行驶
+shelf1,C,158.72,warehouse_navigation,ARRIVED,"C 已停稳，定位 (-4.604, 2.398)，误差 0.024 m"
+shelf1,C,158.74,robot1_delivery,PLACE,station=C
+shelf1,C,158.76,robot1_delivery,PREPLACE,
+shelf1,C,162.85,robot1_delivery,LOWER,
+shelf1,C,167.29,robot1_delivery,RELEASE,
+shelf1,C,169.4,robot1_delivery,PAYLOAD_RELEASED,"position=[-3.89, 2.4, 0.78]"
+shelf1,C,170.13,robot1_delivery,CLEAR_RELEASED_OBJECT,
+shelf1,C,177.7,robot1_delivery,RETRACT_ARM,
+shelf1,C,177.84,robot1_delivery,CARRY_PLAN,"candidate=0 target=[-4.259086516262973, 2.5172970641363213, 1.18]"
+shelf1,C,182.58,robot1_delivery,CARRY_READY,"candidate=0 target=[-4.259086516262973, 2.5172970641363213, 1.18] rejected=[]"
+shelf1,C,182.58,robot1_delivery,STOW_ARM,
+shelf1,C,212.55,robot1_delivery,DELIVERED,"station=C lift_m=0.119 error_m=0.0 position=[-3.89, 2.4, 0.78] static_contacts=0"

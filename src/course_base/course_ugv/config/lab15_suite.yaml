@@ -1,0 +1,11 @@
+# Three paired seeds; the only ablation variable is detector frame_stride.
+round_seeds: [101, 102, 103]
+full_stride: 1
+ablation_stride: 3
+trial_timeout_s: 130.0
+fault_trigger_mission_s: 10.0
+perception_outage_s: 6.0
+# Delay is already enabled at launch, then disabled after eight mission seconds.
+detection_delay_s: 1.5
+delay_release_mission_s: 8.0
+wrong_pose: [1.4, 1.4, 1.57]

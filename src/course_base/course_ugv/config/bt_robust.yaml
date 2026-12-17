@@ -1,0 +1,50 @@
+/bt_robust:
+  ros__parameters:
+    waypoints:
+    - -0.55
+    - -0.55
+    - 0.0
+    - 0.55
+    - -0.55
+    - 0.0
+    - 0.55
+    - 0.55
+    - 1.5708
+    - -0.55
+    - 0.55
+    - 3.1416
+    loops: 1
+    react_seconds: 3.0
+    target_classes:
+    - stop sign
+    min_score: 0.5
+    detection_max_age: 1.0
+    rearm_after: 3.0
+    report_cooldown: 8.0
+    waypoint_timeout: 90.0
+    report_topic: /report
+    global_frame: map
+    robot_frame: base_footprint
+    initialize_pose: true
+    initial_pose:
+    - -1.986
+    - -0.51
+    - 0.00958
+    home_pose:
+    - -1.986
+    - -0.51
+    - 0.00958
+    low_threshold: 0.3
+    resume_threshold: 0.8
+    battery_max_age: 1.5
+    charge_timeout: 30.0
+    dock_tolerance: 0.35
+    # Missing valid detections: continue patrol, suppress stale visual reactions.
+    perception_timeout: 2.0
+    # map->odom discontinuity thresholds for corrupted initial-pose recovery.
+    jump_translation: 0.75
+    jump_yaw: 0.8
+    recovery_translation: 0.35
+    recovery_yaw: 0.35
+    localization_timeout: 12.0
+    localization_stable_ticks: 3

@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>仓库任务回放 · TIAGo</title>
+<style>
+*{box-sizing:border-box}body{background:#f2f5f6;color:#162c38;margin:0;font:15px/1.55 system-ui,sans-serif}
+main{max-width:1230px;margin:0 auto;padding:24px}
+header,.row,footer{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap}
+h1{font-size:26px;margin:0}h2{font-size:17px;margin:0}p{margin:0}.muted,footer{color:#526876;font-size:13px}
+#state{font-weight:650;color:#087562}section{display:grid;grid-template-columns:minmax(0,2fr) minmax(300px,1fr);gap:16px;margin:18px 0}
+article,aside{background:white;border:1px solid #d5e0e6;border-radius:15px;padding:18px}
+canvas{width:100%;display:block;margin:12px 0}button,select{font:inherit;border:1px solid #d5e0e6;border-radius:7px;padding:6px 12px;cursor:pointer;background:white;color:inherit}
+button:hover{background:#eaf2f3}#play{background:#173f50;color:white;min-width:74px}
+input{accent-color:#0c806c;flex:1;min-width:80px;cursor:pointer}#stamp{font-variant-numeric:tabular-nums;min-width:114px;text-align:right}
+#fleet{margin:8px 0 15px}#fleet>div{padding:10px 0;border-bottom:1px solid #e5ecee;display:flex;align-items:center;gap:9px}
+#fleet b{min-width:42px}#fleet span{font-size:13px;margin-left:auto;color:#53646f}
+#evidence{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:10px 0 12px}
+#evidence button{padding:7px 1px;font-size:13px}#evidence button[aria-current=true]{outline:2px solid #216577}
+.box{background:#ffefd4;color:#834714}.empty{background:#e7f3f0;color:#075d4c}
+#photo[hidden]{display:none}#photo{width:100%;height:auto;display:block;border-radius:9px}#caption{margin-top:6px;min-height:23px}
+#summary{padding:5px 11px;background:#e7f3f0;border-radius:6px;font-size:14px}
+#updates{margin-bottom:14px;padding:12px 14px;border-radius:9px;background:#eef4fa;font-size:14px}
+#updates p{padding-top:5px}#updates strong{color:#18537c}
+#updates button{margin:8px 5px 0 0;font-size:13px;padding:5px 8px}
+@media(min-width:861px) and (max-height:910px){
+main{max-width:1110px;padding:12px}section{margin:10px 0}article,aside{padding:14px}
+canvas{max-height:calc(100vh - 259px);width:auto;max-width:100%;margin:8px auto}
+canvas.challenge{max-height:calc(100vh - 322px)}
+#photo{max-height:calc(100vh - 510px);object-fit:contain;background:#f1f5f7}
+#fleet>div{padding:6px 0}#evidence button{padding:4px 1px}}
+@media(max-width:860px){section{grid-template-columns:1fr}main{padding:12px}article,aside{padding:12px}}
+</style>
+<main>
+<header><div><p class="muted">TIAGo &nbsp; / &nbsp; GAZEBO &nbsp; / &nbsp; V2</p><h1>仓库任务回放</h1></div>
+<div><p id="state"></p><p id="stats" class="muted"></p></div></header>
+<section><article>
+<div class="row"><h2>定位与路径</h2><span class="muted">实线为定位轨迹　虚线为本次预约路线</span></div>
+<canvas id="map" width="1200" height="960" aria-label="仓储地图和机器人运动轨迹"></canvas>
+<div id="barrier" hidden style="font-size:14px;background:#fff3e3;color:#773c19;padding:9px 12px;margin:0 0 12px;border-radius:8px">
+<strong id="blockTitle"></strong>　<span id="blockText"></span>
+</div>
+<div class="row"><button id="play">播放</button><input type="range" id="time" step=".05" aria-label="仿真时间">
+<select id="speed" aria-label="回放速度"><option>1×</option><option>2×</option><option selected>4×</option><option>8×</option><option>16×</option></select><span id="stamp"></span></div>
+<div class="row" style="margin-top:12px"><button id="start">回到起点</button><button id="orders">查看派单</button><button id="block">查看封路</button><button id="detour">查看绕行</button><button id="end">查看结果</button></div>
+</article><aside>
+<div class="row"><h2>车辆进度</h2><span id="summary"></span></div>
+<div id="fleet"></div>
+<div id="updates" hidden><strong>在线派单</strong><div id="changes"></div><div id="links"></div></div>
+<h2>盘点相机</h2><p class="muted">选择货架，跳到对应的拍摄时刻。</p>
+<div id="evidence"></div><img id="photo" alt="车载相机画面"><p class="muted" id="caption"></p>
+</aside></section>
+<footer><span>地图尺寸 20 × 16 米　每格 1 米　车标大小仅作示意</span><span>数据来自 ROS 2 定位、任务事件与车载 RGB 相机</span></footer>
+</main>
+<script>
+'use strict'
+const data=/*DATA*/, $=id=>document.getElementById(id), ctx=$('map').getContext('2d')
+const {poses,events,docks,summary,frames}=data
+const crew={robot1:'#1963be',robot2:'#087c62',robot3:'#a34c9a'}
+for(const r of Object.keys(crew))if(!poses.some(p=>p[1]===r))delete crew[r]
+const names={REPORTED:'已上报',PARKED:'已返航',LINK_STOPPED:'已停稳',HANDOFF:'移交任务',RESERVED:'已预约',AT_SHELF:'停靠',OBSERVED:'已拍摄',DRIVE:'行驶',OBSERVE:'复核货位',BOX_LOCATED:'已定位',INITIALIZING:'准备中',PREGRASP:'预抓取',APPROACH:'接近纸箱',CLOSE_GRIPPER:'夹持',PICK:'取货',PAYLOAD_ATTACHED:'已抓住',LIFT:'抬升',CARRY:'搬运',PLACE:'放置',DELIVERED:'已送达',TRAFFIC_WAIT:'等待通行',SHIPMENT_FAILED:'配送失败',NO_TARGET:'未找到纸箱',LINK_RESUMED:'恢复行驶',LINK_WAIT:'等待通信'}
+const brief=s=>s?.startsWith('shelf')?s.slice(5)+' 号架':(s||'')
+ctx.lineJoin='round'
+ctx.lineCap='round'
+const t0=events.find(e=>e.phase==='TOURS').sim_s, last=events.at(-1).sim_s
+const assignment=events.find(e=>e.phase==='ASSIGNED'), audit=events.find(e=>e.phase==='AUDIT_DONE')
+const fixture=data.fixture?.spawned?data.fixture:null
+const alertEvent=fixture&&events.find(e=>e.phase==='ROAD_BLOCKED'&&e.robot===fixture.robot&&e.sim_s>=fixture.request_s)
+const briefStop=fixture?.stage==='brief'&&events.find(e=>e.phase==='LASER_STOP'&&e.robot===fixture.robot)
+const replacement=events.find(e=>e.phase==='RESERVED'&&e.robot===fixture?.robot&&e.ticket&&e.ticket===alertEvent?.ticket)
+$('block').hidden=!fixture
+$('detour').hidden=!replacement
+$('barrier').hidden=!fixture
+if(fixture)$('map').classList.add('challenge')
+names.ROAD_BLOCKED='确认封路'
+names.DETOUR_WAIT='等待绕行'
+names.LASER_STOP='停车复核'
+names.MOVEMENT='行驶'
+const observations=Object.fromEntries(events.filter(e=>e.phase==='OBSERVED').map(e=>[e.station,e]))
+const byRobot=Object.fromEntries(Object.keys(crew).map(r=>[r,poses.filter(p=>p[1]===r)]))
+const collisions=summary.contacts
+const passed=summary.success&&data.metrics?.passed!==false
+$('state').textContent=passed?(data.metrics?'本轮已通过验收':'任务完成，待离线核对'):'本轮未通过验收'
+if(!passed)$('state').style.color='#b73835'
+$('stats').textContent='用时 '+(last-t0).toFixed(1)+' 仿真秒　车间碰撞 '+(collisions?.robot_collision_events??'未知')+'　静态碰撞 '+(collisions?.static_obstacle_collision_events??'未知')
+$('time').min=t0
+$('time').max=last
+$('orders').hidden=!assignment
+if(summary.online||summary.series){
+  $('updates').hidden=false
+  for(const e of events.filter(e=>e.phase==='ORDER_PLANNED'||e.phase==='ORDER_REPLANNED'||(e.phase==='ASSIGNED'&&e!==assignment))){
+    const button=document.createElement('button')
+    button.textContent=e.phase==='ASSIGNED'?'确认派单':(e.zone?e.zone+' 区插单':'更新')+(Object.keys(e.changes).length?'与改派':'')
+    button.onclick=()=>jump(e.sim_s)
+    $('links').append(button)
+  }
+}
+function showPlans(past){
+  const box=$('changes')
+  box.replaceChildren()
+  const fmt=([r,s])=>r.slice(-1)+' 号车取 '+brief(s)
+  function add(text){const p=document.createElement('p');p.textContent=text;box.append(p)}
+  const plans=past.filter(e=>e.phase==='ORDER_PLANNED'||e.phase==='ORDER_REPLANNED')
+  const retries=past.filter(e=>e.phase==='ORDER_REJECTED'&&e.reason==='订单编号重复')
+  if(!plans.length)add(past.includes(assignment)?'首批已派出，等待追加订单。':'盘点后开放接单。')
+  for(const e of plans){
+    const label=(e.sim_s-t0).toFixed(1)+' s · '
+    if(e.zone){
+      const [r,[s]]=Object.entries(e.orders).find(([r,[s,z]])=>z===e.zone)
+      add(label+e.zone+' 区暂定 '+fmt([r,s]))
+    }
+    for(const [z,change] of Object.entries(e.changes))add(z+' 区改派 · '+fmt(change.before)+' → '+fmt(change.after))
+    if(e.fixed_estimate_sim_s!=null&&Object.keys(e.changes).length)
+      add('待派订单预计最长行驶时间 '+e.fixed_estimate_sim_s.toFixed(1)+' → '+e.travel_estimate_sim_s.toFixed(1)+' 秒')
+  }
+  if(retries.length)add('已拒绝 '+retries.length+' 次重复下单')
+  if(plans.length){
+    const confirmed=past.findLast(e=>e.phase==='ASSIGNED')
+    add(past.indexOf(confirmed)>past.indexOf(plans.at(-1))?'追加订单已派出':'等待合并派单')
+  }
+}
+let t=last, playing=false, previous=0, timer=0
+function label(txt,x,y,color,size=23){
+  ctx.fillStyle=color;ctx.font='600 '+size+'px system-ui';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(txt,x,y)
+}
+function line(points,color,width,dash=[]){
+  ctx.strokeStyle=color;ctx.lineWidth=width;ctx.setLineDash(dash);ctx.beginPath()
+  for(const [x,y] of points)ctx.lineTo(600+60*x,480-60*y)
+  ctx.stroke();ctx.setLineDash([])
+}
+function draw(){
+  const past=events.filter(e=>e.sim_s<=t)
+  const orders=Object.assign({},...past.filter(e=>e.phase==='ASSIGNED').map(e=>e.orders))
+  if(summary.online&&!summary.series)showPlans(past)
+  const seen=Object.values(observations).filter(e=>e.sim_s<=t).sort((a,b)=>a.sim_s-b.sim_s)
+  const picked=new Set(), done=new Set(), activeOrders={}
+  let completed=0, assigned=0
+  for(const e of past){
+    if(e.phase==='ASSIGNED'){Object.assign(activeOrders,e.orders);assigned+=Object.keys(e.orders).length}
+    if(e.phase==='CARRY')picked.add(activeOrders[e.robot]?.[0])
+    if(e.phase==='DELIVERED'){done.add(e.station);completed++}
+    if(e.phase==='OUTBOUND')done.delete(e.station)
+  }
+  ctx.fillStyle='#f1f5f7';ctx.fillRect(0,0,1200,960)
+  for(let i=-9;i<=9;i++)line([[i,-8],[i,8]],'#dce6e9',1)
+  for(let j=-7;j<=7;j++)line([[-10,j],[10,j]],'#dce6e9',1)
+  ctx.lineWidth=7;ctx.strokeStyle='#90a7b2';ctx.strokeRect(3,3,1194,954)
+  for(const [station,[x,y]] of Object.entries(docks)){
+    const zone=station.length===1, px=600+60*x, py=480-60*y
+    const obs=seen.find(e=>e.station===station)
+    const has=obs?.state==='available'&&!picked.has(station)
+    ctx.fillStyle=zone?(done.has(station)?'#096553':'#435c70'):has?'#f3be61':obs?.state==='uncertain'?'#ffa896':obs?'#b8e1d6':'#d0d9df'
+    ctx.fillRect(px-32,py-31,64,62)
+    label(zone?station:station.slice(-1),px,py,zone?'white':'#203c47',30)
+    if(zone)label(done.has(station)?'已送达':'分拣台',px+81,py,'#3d5560',21)
+    else label(!obs?'待检查':has?'有货':picked.has(station)?'已取走':obs.state==='empty'?'空架':'存疑',px,py+53,'#3d5560',21)
+  }
+  if(fixture){
+    const removed=fixture.removed&&t>=fixture.removed_s
+    const spawned=t>=fixture.request_s&&!removed, replan=t>=replacement?.sim_s
+    const [x,y]=fixture.center, w=fixture.size*60
+    const goal=alertEvent?.station||briefStop?.station
+    $('blockTitle').textContent=fixture.robot.slice(-1)+' 号车 · '+(fixture.stage==='carry'?'带货配送':'盘点')+' · '+brief(goal)
+    $('blockText').textContent=removed?'短时障碍已撤除，沿原路线继续行驶':!spawned?'沿原路线行驶':replan?
+      '红色为原路线，青色为绕行路线　'+alertEvent.scans+' 帧确认，'+
+      (replacement.sim_s-alertEvent.sim_s).toFixed(1)+' 秒后获准绕行':
+      t>=alertEvent?.sim_s?'已停车，等待新路线':'红方块为临时障碍'
+    if(spawned){
+      if(alertEvent)line(alertEvent.old_path,'#d5482d',5,[9,9])
+      if(replan){
+        const [x0,y0,x1,y1]=alertEvent.forbidden
+        ctx.fillStyle='#e8592317'
+        ctx.fillRect(600+x0*60,480-y1*60,(x1-x0)*60,(y1-y0)*60)
+        line(replacement.path,'#099ba3',9,[12,12])
+      }
+      ctx.fillStyle='#c83416'
+      ctx.fillRect(600+x*60-w/2,480-y*60-w/2,w,w)
+      label('×',600+x*60,480-y*60,'white',28)
+    }
+  }
+  $('fleet').replaceChildren()
+  for(const [r,color] of Object.entries(crew)){
+    const track=byRobot[r].filter(p=>p[0]<=t)
+    const relevant=past.filter(e=>e.robot===r), route=relevant.filter(e=>e.phase==='RESERVED').at(-1)
+    const current=relevant.filter(e=>e.phase in names).at(-1), order=orders[r]
+    if(route&&route!==replacement&&['RESERVED','DRIVE','LINK_WAIT','LINK_RESUMED','LASER_STOP','MOVEMENT'].includes(current?.phase))
+      line(route.path,color,4,[11,9])
+    line(track.map(p=>[p[2],p[3]]),color,4)
+    const pos=track.at(-1)||byRobot[r][0]
+    if(pos){
+      const [,,x,y,yaw]=pos
+      ctx.save();ctx.translate(600+60*x,480-60*y);ctx.rotate(-yaw)
+      ctx.fillStyle=color;ctx.strokeStyle='white';ctx.lineWidth=3
+      ctx.beginPath();ctx.arc(0,0,23,.6,Math.PI*2-.6);ctx.lineTo(36,0);ctx.closePath();ctx.fill();ctx.stroke()
+      ctx.rotate(yaw);label(r.slice(-1),0,0,'white',24);ctx.restore()
+    }
+    const block=document.createElement('div'), name=document.createElement('b'), detail=document.createElement('span')
+    name.textContent=r.slice(-1)+' 号车';name.style.color=color
+    detail.textContent=route?.station==='home'?'停车区':order?brief(order[0])+' → '+order[1]:brief(route?.station)
+    const text=!order&&past.includes(assignment)?'待命':current?.phase==='DELIVERED'?'落点误差 '+(current.error_m===0?'< 0.5':Math.round(current.error_m*1000))+' mm':
+      current?.ticket&&current.phase==='RESERVED'?'已改道':names[current?.phase]
+    block.append(name,text||'等待',detail)
+    $('fleet').append(block)
+  }
+  $('summary').textContent=t>=audit.sim_s&&assignment&&t>=assignment.sim_s?'送达 '+completed+' / '+Math.max(assigned,summary.initial_zones?.length||0):'已查 '+seen.length+' / 9'
+  const active=seen.at(-1)
+  for(const b of $('evidence').children){
+    const row=seen.find(e=>e.station===b.dataset.id), id=b.dataset.id.slice(-1)
+    b.className=row?.state==='available'?'box':row?.state==='empty'?'empty':''
+    b.setAttribute('aria-current',String(!!row&&row===active))
+    b.textContent=id+' 号 · '+(!row?'待查':row.state==='available'?'有货':row.state==='empty'?'空架':'存疑')
+  }
+  $('photo').hidden=!frames[active?.station]
+  if(active&&frames[active.station]&&$('photo').dataset.key!==active.station){
+    $('photo').src=frames[active.station]
+    $('photo').dataset.key=active.station
+  }
+  $('caption').textContent=active?brief(active.station)+'　'+active.robot.slice(-1)+' 号车　'+(active.sim_s-t0).toFixed(1)+' 秒　'+(active.confidence?'置信度 '+(active.confidence*100).toFixed(1)+'%':active.clear_frames+' 帧层板可见'):'等待第一组观测'
+  $('stamp').textContent=(t-t0).toFixed(1)+' / '+(last-t0).toFixed(1)+' s'
+  $('time').value=t
+  $('play').textContent=playing?'暂停':'播放'
+}
+function jump(stamp){cancelAnimationFrame(timer);playing=false;t=stamp;draw()}
+for(const station of Object.keys(docks).filter(s=>s.startsWith('shelf')).sort()){
+  const b=document.createElement('button')
+  b.dataset.id=station
+  if(observations[station])b.onclick=()=>jump(observations[station].sim_s)
+  else b.disabled=true
+  $('evidence').append(b)
+}
+function frame(now){
+  if(!playing)return
+  if(now-previous>=40){
+    t=Math.min(last,t+(now-previous)*parseInt($('speed').value)/1000)
+    previous=now
+    if(t===last)playing=false
+    draw()
+  }
+  if(playing)timer=requestAnimationFrame(frame)
+}
+$('play').onclick=()=>{
+  cancelAnimationFrame(timer)
+  playing=!playing
+  if(playing){
+    if(t>=last-.01)t=t0
+    previous=performance.now()
+    timer=requestAnimationFrame(frame)
+  }
+  draw()
+}
+$('start').onclick=()=>jump(t0)
+$('end').onclick=()=>jump(last)
+$('orders').onclick=()=>jump(assignment.sim_s)
+$('block').onclick=()=>jump(briefStop?.sim_s||fixture.request_s)
+$('detour').onclick=()=>jump(Math.min(last,replacement.sim_s+.1))
+$('time').oninput=e=>jump(Number(e.target.value))
+draw()
+</script></html>

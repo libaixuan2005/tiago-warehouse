@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TIAGo · 仓库路口通行对照</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font:15px/1.5 "Noto Sans CJK SC",system-ui,sans-serif;color:#173040;background:#f2f5f6}
+main{max-width:1160px;margin:auto;padding:20px}header,nav,.row,.ctrl,.key{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+header,.row{justify-content:space-between}h1,h2,p{margin:0}h1{font-size:25px;letter-spacing:.5px}h2{font-size:18px}small,.note{font-size:13px;color:#536979}
+section{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:12px 0}
+article,.ctrl{background:white;border:1px solid #d4e0e4;border-radius:14px;padding:14px 18px}
+#headline{font-size:15px;color:#155a52;font-weight:600;margin:13px 0 5px}
+canvas{width:100%;max-height:46vh;object-fit:contain;display:block;margin:8px auto}
+button,select{font:inherit;color:inherit;background:white;border:1px solid #c8d5db;border-radius:8px;padding:7px 13px;cursor:pointer}
+button:hover,select:hover{background:#eaf4f7}button[aria-pressed=true],#play{background:#164656;border-color:#164656;color:white}
+input{accent-color:#137e77;flex:1;min-width:130px}#stamp{font-variant-numeric:tabular-nums;min-width:118px;text-align:right}
+.pill{font-size:13px;background:#f0f4f6;color:#315267;padding:5px 9px;border-radius:6px}
+.pill.wait{color:#874710;background:#fff0d9}.pill.go{color:#0b674e;background:#dff4eb}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid #dce6ea;padding-top:10px;gap:12px}
+.stats b{display:block;font-size:20px;font-variant-numeric:tabular-nums}.stats span{font-size:13px;color:#506878}
+.track{height:8px;background:#ecf1f4;border-radius:4px;position:relative;margin:6px 0}.track i{position:absolute;height:100%;border-radius:3px}.track em{position:absolute;top:-3px;width:2px;height:14px;background:#162c39}
+#key{display:flex;gap:16px;flex-wrap:wrap;font-size:13px;margin:10px 0}.dot{width:10px;height:10px;border-radius:50%;display:inline-block;margin-right:5px}
+details{margin-top:12px}summary{cursor:pointer;font-size:14px}table{width:100%;border-collapse:collapse;background:white;font-size:14px;margin-top:8px;text-align:right}th,td{padding:8px;border-bottom:1px solid #dce6ea}
+.triple{max-width:1400px}.triple section{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.triple article{padding:14px;min-width:0}.triple .stats{gap:4px}.triple .stats b{font-size:18px}
+.triple article:last-child{border-color:#76afb0}.triple article:last-child h2{color:#046a62}
+.triple h2{font-size:17px}.triple .pill{font-size:12px}.triple .row{gap:4px}
+.triple article>.note{font-size:12px}.triple .stats b{white-space:nowrap}
+#learn{background:white;border:1px solid #d4e0e4;border-radius:12px;padding:15px 20px;margin:14px 0}
+#learn svg{max-width:100%;width:660px;display:block}
+@media(max-width:940px){section,.triple section{grid-template-columns:1fr}main{padding:10px}article,.ctrl{padding:12px}.stats b{font-size:17px}button{padding:6px 9px}canvas{max-height:none}}
+</style>
+<main>
+<header><div><small>ROS 2 · GAZEBO　/　TIAGo　/　仓库 V2</small><h1>三车路口通行对照</h1></div><nav id="cases"></nav></header>
+<p id="headline"></p>
+<div id="key"></div>
+<section id="panels"></section>
+<div class="ctrl">
+<button id="play">播放</button><button id="reset">起点</button><button id="focus">路口相遇</button><button id="arrivals">首组到站</button>
+<input id="time" type="range" step=".05" min="0" aria-label="实验用时">
+<span id="stamp"></span>
+<select id="speed" aria-label="播放倍速"><option>1×</option><option selected>2×</option><option>4×</option><option>8×</option></select>
+<button id="end">结果</button></div>
+<p class="note" style="margin-top:10px">各组从同一任务起点计时。实线为 Gazebo 物理位置，虚线为预约路径。色条表示 1、2 号车进入对方路径 1.08 米范围内的时段。下方数字为各轮最终结果。</p>
+<details><summary>查看每轮数据与计时口径</summary><div style="overflow:auto"><table id="table"></table></div>
+<p class="note">整轮计时从派发路口任务到三车停靠完成，包含转弯和停车。2 号车等待为调度器阻止出发或要求停车的累计时间。最小车距取 Gazebo 同帧三车两两中心距的最小值。每轮地图、起点和目标相同，空间路线根据实时位置计算。延误轮单列。</p></details>
+<details id="learn" hidden><summary>查看 PPO 训练曲线与权重选择</summary><div></div></details>
+</main>
+<script>
+'use strict'
+const {cases,delay,stats,training}=/*DATA*/
+const triple=stats.compare==='ppo'
+const $=id=>document.getElementById(id)
+const colors=['#215fb9','#06795c','#9a489c'], robots=['robot1','robot2','robot3']
+const f=t=>t.toFixed(1)
+const fmt=(n,s)=>Number(n).toFixed(s)
+let pair,index,t,limit,playing=false,raf,last
+$('key').innerHTML=colors.map((c,i)=>'<span><i class="dot" style="background:'+c+'"></i>'+(i+1)+' 号车 → '+[6,2,3][i]+' 号架</span>').join('')+'<span>各轮碰撞均为 0</span>'
+for(let i=0;i<cases[0].length;i++){
+ const a=document.createElement('article')
+ a.innerHTML='<div class="row"><h2></h2><span class="pill"></span></div><canvas width="1080" height="780"></canvas><div class="track"></div><div class="track"></div><div class="row note" style="margin:10px 0"><span></span><span></span></div><div class="stats"></div>'
+ $('panels').append(a)
+}
+const panels=Array.from($('panels').children)
+const buttons=[...cases.map((_,i)=>'第 '+(i+1)+' 组'),'前车延误']
+buttons.forEach((title,i)=>{const b=document.createElement('button');b.textContent=title;b.onclick=()=>select(i);$('cases').append(b)})
+const tracking=triple||stats.compare==='tracking'
+const labels=tracking?['规则跟踪','预测控制 MPC','强化学习 PPO']:['几何预约','时间窗预约']
+const rms=m=>Object.values(m.path_rms_mm).reduce((sum,n)=>sum+n,0)/3
+if(tracking){
+ document.title=document.querySelector('h1').textContent='三车轨迹跟踪对照'
+ document.querySelector('details p').textContent+=' 每移动至少 5 厘米采样一次，计算车体中心到预约折线的距离。路径误差为各车均方根误差的算术平均，包含转弯与停靠。'
+}
+if(triple){
+ document.querySelector('main').className='triple'
+ document.title=document.querySelector('h1').textContent='规则、MPC 与 PPO 跟踪对照'
+ $('learn').hidden=false
+ const hist=training.validation, selected=hist.find(d=>d.update===training.selected)
+ const low=Math.floor(Math.min(...hist.map(d=>d.return_mean))), high=Math.ceil(Math.max(...hist.map(d=>d.return_mean)))
+ const x=d=>45+560*d.update/training.updates, y=d=>22+125*(high-d.return_mean)/(high-low||1)
+ $('learn').querySelector('div').innerHTML='<svg viewBox="0 0 660 188" role="img" aria-label="固定验证集的平均回报随 PPO 更新次数变化"><path d="M45 22V147H605" fill="none" stroke="#adc0c9"/><polyline fill="none" stroke="#087c72" stroke-width="2.5" points="'+hist.map(d=>x(d)+','+y(d)).join(' ')+'"/><circle fill="#cf702b" r="5" cx="'+x(selected)+'" cy="'+y(selected)+'"/><g font-size="13" fill="#315267"><text x="15" y="26">'+high+'</text><text x="15" y="150">'+low+'</text><text x="43" y="167">0</text><text x="596" y="167">'+training.updates+'</text><text x="240" y="177">更新次数</text><text x="'+x(selected)+'" y="'+(y(selected)+23)+'" text-anchor="middle">选用第 '+selected.update+' 次</text></g></svg><p>固定验证集的平均回报从 '+fmt(hist[0].return_mean,2)+' 变为选中策略的 '+fmt(selected.return_mean,2)+'。该策略在 '+selected.episodes+' 个验证路段中到达 '+selected.arrivals+' 次。</p><p class="note">训练共 '+training.transitions.toLocaleString('zh-CN')+' 步，验证采用简化运动模型。上方通行对照采用独立 Gazebo 日志。</p>'
+}
+const entries=cases.flatMap((p,i)=>p.map((s,k)=>[i+1,labels[k],s.metrics])).concat(triple?delay.map((s,k)=>['延误',labels[k],s.metrics]):[['—','延误 12 秒',delay.metrics]])
+$('table').innerHTML='<tr><th>组别</th><th>策略</th><th>总用时 s</th><th>2 号等待 s</th><th>2 号路径 m</th><th>最小车距 m</th><th>占用间隔 s</th></tr>'+entries.map(([i,k,m])=>'<tr>'+[i,k,f(m.duration_s),f(m.wait_s.robot2),fmt(m.path_lengths_m.robot2,2),fmt(m.min_center_m,2),f(m.separation_s)].map(x=>'<td>'+x+'</td>').join('')+'</tr>').join('')
+if(tracking){
+ const header=document.createElement('th');header.textContent='路径误差 mm'
+ $('table').rows[0].append(header)
+ entries.forEach(([, ,m],i)=>$('table').rows[i+1].insertCell().textContent=fmt(rms(m),2))
+}
+function select(i){
+ index=i
+ const late=i===cases.length
+ pair=late?(triple?delay:[cases[0][1],delay]):cases[i]
+ limit=Math.max(...pair.map(p=>p.metrics.duration_s))
+ $('time').max=limit
+ Array.from($('cases').children).forEach((b,j)=>b.setAttribute('aria-pressed',String(i===j)))
+ $('headline').textContent=late?'1 号车途中暂停 12 秒。观察 2 号车在路口前再次停车，待 1 号车离开再通过。':
+ triple?cases.length+' 组平均 · 同一时间窗调度　｜　三车用时 '+[stats.rule,stats.mpc,stats.ppo].map(s=>f(s.mean_duration)).join(' / ')+' 秒　｜　路径误差 '+[stats.rule,stats.mpc,stats.ppo].map(s=>fmt(s.mean_path_rms_mm,2)).join(' / ')+' mm':
+ tracking?cases.length+' 组平均 · 相同时间窗调度　｜　三车用时 '+f(stats.rule.mean_duration)+' → '+f(stats.mpc.mean_duration)+' 秒　｜　路径误差 '+fmt(stats.rule.mean_path_rms_mm,2)+' → '+fmt(stats.mpc.mean_path_rms_mm,2)+' mm':
+ cases.length+' 组平均 · 三车用时 '+f(stats.geometric.mean_duration)+' → '+f(stats.timed.mean_duration)+' 秒　｜　2 号车等待 '+f(stats.geometric.mean_wait)+' → '+f(stats.timed.mean_wait)+' 秒'
+ $('focus').textContent=late?'二次停车':'路口相遇'
+ pair.forEach((p,k)=>{
+   const a=panels[k],m=p.metrics
+   a.querySelector('h2').textContent=late&&!triple?labels[1]+(k?' · 前车延误':' · 正常行驶'):labels[k]
+   a.querySelector('.stats').innerHTML=[['三车总用时',f(m.duration_s)+' s'],['2 号车等待',f(m.wait_s.robot2)+' s'],['最小车距',fmt(m.min_center_m,2)+' m']].map(([name,val])=>'<div><span>'+name+'</span><b>'+val+'</b></div>').join('')
+   if(tracking)a.querySelector('.stats').children[1].innerHTML='<span>路径误差</span><b>'+fmt(rms(m),2)+' mm</b>'
+   a.querySelectorAll('.track').forEach((bar,j)=>{
+     const [l,r]=m.occupied_s[robots[j]]
+     bar.innerHTML='<i style="left:'+100*l/limit+'%;width:'+100*(r-l)/limit+'%;background:'+colors[j]+'"></i><em></em>'
+   })
+ })
+ jump(focusTime())
+}
+function focusTime(){return pair.at(-1).metrics.closest_at_s}
+function draw(p,k){
+ const a=panels[k],canvas=a.querySelector('canvas'),g=canvas.getContext('2d')
+ const X=x=>540+52*x,Y=y=>390-52*y
+ const past=p.events.filter(e=>e.time<=t), track=p.frames.filter(row=>row[0]<=t)
+ if(!track.length)track.push(p.frames[0])
+ const places=track.at(-1)[1]
+ function path(points,color,width,dash=[]){
+   g.strokeStyle=color;g.lineWidth=width;g.setLineDash(dash);g.lineJoin='round';g.lineCap='round';g.beginPath()
+   for(const [x,y] of points)g.lineTo(X(x),Y(y))
+   g.stroke();g.setLineDash([])
+ }
+ function label(txt,x,y,c,size){
+   g.textAlign='center';g.textBaseline='middle';g.font='bold '+size+'px system-ui';g.fillStyle=c;g.fillText(txt,x,y)
+ }
+ g.fillStyle='#f0f5f7';g.fillRect(0,0,1080,780)
+ for(let i=-10;i<=10;i++)path([[i,-8],[i,8]],'#dce6ea',1)
+ for(let i=-7;i<=7;i++)path([[-11,i],[11,i]],'#dce6ea',1)
+ for(const [name,[x,y]] of Object.entries(p.docks)){
+    g.fillStyle=name.length===1?'#536c7b':'#c9d8df'
+    g.fillRect(X(x)-29,Y(y)-30,58,60)
+    label(name.slice(-1),X(x),Y(y),name.length===1?'white':'#263f4f',30)
+ }
+ const modes={}
+ robots.forEach((r,j)=>{
+   const history=past.filter(e=>e.robot===r), booked=history.find(e=>e.path)
+   const step=history.at(-1)
+   modes[r]=step
+   if(booked&&step?.phase!=='DOCKED')path(booked.path,colors[j],4,[9,10])
+   path(track.map(row=>row[1][j]),colors[j],6)
+ })
+ robots.forEach((r,j)=>{
+   const [x,y]=places[j],wait=['SLOT_HOLD','TRAFFIC_WAIT'].includes(modes[r]?.phase)
+   g.fillStyle=colors[j];g.lineWidth=wait?7:4;g.strokeStyle=wait?'#ffa83b':'white'
+   g.beginPath();g.arc(X(x),Y(y),24,0,Math.PI*2);g.fill();g.stroke()
+   label(j+1,X(x),Y(y),'white',26)
+ })
+ const state=modes.robot2
+ const wait=['SLOT_HOLD','TRAFFIC_WAIT'].includes(state?.phase)
+ const pill=a.querySelector('.pill')
+ pill.className='pill '+(wait?'wait':'go')
+ pill.textContent='2 号车 · '+(state?.phase==='DOCKED'?'到站':wait&&state.reason==='occupied:robot1'?'路口未清空，停车':wait?'等待放行':state?'行驶中':'就绪')
+ const row=a.querySelector('.row.note')
+ row.firstChild.textContent='1、2 号车实时中心距 '+fmt(Math.hypot(...places[0].map((v,j)=>v-places[1][j])),2)+' m'
+ row.lastChild.textContent='到站 '+past.filter(e=>e.phase==='DOCKED').length+' / 3'
+ a.querySelectorAll('em').forEach(bar=>bar.style.left=100*t/limit+'%')
+}
+function paint(){
+ $('time').value=t
+ $('stamp').textContent=f(t)+' / '+f(limit)+' s'
+ $('play').textContent=playing?'暂停':'播放'
+ pair.forEach(draw)
+}
+function jump(value){cancelAnimationFrame(raf);playing=false;t=value;paint()}
+function tick(now){
+ if(!playing)return
+ if(now-last>=40){
+   t=Math.min(limit,t+(now-last)*parseInt($('speed').value)/1000);last=now
+   if(t>=limit)playing=false
+   paint()
+ }
+ if(playing)raf=requestAnimationFrame(tick)
+}
+$('play').onclick=()=>{if(playing)return jump(t);if(t>=limit)t=0;playing=true;last=performance.now();paint();raf=requestAnimationFrame(tick)}
+$('reset').onclick=()=>jump(0)
+$('end').onclick=()=>jump(limit)
+$('arrivals').onclick=()=>jump(Math.min(...pair.map(s=>s.metrics.duration_s)))
+$('focus').onclick=()=>jump(focusTime())
+$('time').oninput=e=>jump(Number(e.target.value))
+select(0)
+</script></html>

@@ -1,0 +1,78 @@
+{
+  "passed": true,
+  "seed": 42,
+  "mode": "deliver",
+  "roadblock": {
+    "passed": true,
+    "robot": "robot2",
+    "stage": "carry",
+    "station": "B",
+    "observed_scans": 12,
+    "old_intersects": true,
+    "new_clear": true,
+    "arrived": true,
+    "cargo_delivered": true,
+    "min_sampled_center_to_box_m": 1.152,
+    "spawn_request_to_grant_s": 5.5,
+    "detection_to_grant_s": 0.1
+  },
+  "expected": [
+    "shelf1",
+    "shelf2",
+    "shelf5"
+  ],
+  "detected": [
+    "shelf1",
+    "shelf2",
+    "shelf5"
+  ],
+  "empty": [
+    "shelf3",
+    "shelf4",
+    "shelf6",
+    "shelf7",
+    "shelf8",
+    "shelf9"
+  ],
+  "missed": [],
+  "unexpected": [],
+  "unresolved": [],
+  "observations_match": true,
+  "spawn_xy_error_mm": {
+    "shelf1": 1.94,
+    "shelf2": 2.16,
+    "shelf5": 2.08
+  },
+  "contacts": {
+    "robot_contact_steps": 0,
+    "robot_collision_events": 0,
+    "static_obstacle_collision_events": 0
+  },
+  "audit_sim_s": 119.6,
+  "total_sim_s": 344.1,
+  "delivered": [
+    [
+      "shelf5",
+      "A"
+    ],
+    [
+      "shelf2",
+      "B"
+    ],
+    [
+      "shelf1",
+      "C"
+    ]
+  ],
+  "dispatch": {
+    "passed": true,
+    "batches": 1,
+    "order_ids": {
+      "A": "initial-A",
+      "B": "initial-B",
+      "C": "initial-C"
+    },
+    "reassignments": 0,
+    "rejected": 0
+  }
+}

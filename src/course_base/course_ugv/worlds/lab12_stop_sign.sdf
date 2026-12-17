@@ -1,0 +1,20 @@
+<?xml version="1.0"?>
+<sdf version="1.6">
+  <model name="lab12_stop_sign">
+    <static>true</static>
+    <link name="sign">
+      <pose>0 0 0.3 0 0 1.57079632679</pose>
+      <collision name="board_collision">
+        <geometry><box><size>0.35 0.025 0.6</size></box></geometry>
+      </collision>
+      <visual name="board_visual">
+        <geometry><box><size>0.35 0.025 0.6</size></box></geometry>
+        <material><script>
+          <uri>model://turtlebot3_autorace_2020/traffic_stop/materials/scripts</uri>
+          <uri>model://turtlebot3_autorace_2020/traffic_stop/materials/textures</uri>
+          <name>traffic_stop</name>
+        </script></material>
+      </visual>
+    </link>
+  </model>
+</sdf>

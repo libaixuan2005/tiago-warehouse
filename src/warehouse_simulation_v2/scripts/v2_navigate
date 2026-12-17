@@ -1,0 +1,4 @@
+#!/usr/bin/env python3
+from warehouse_simulation_v2.navigation import main
+
+main()

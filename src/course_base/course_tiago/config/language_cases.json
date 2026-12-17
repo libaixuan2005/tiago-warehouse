@@ -1,0 +1,22 @@
+[
+  {"text":"把红色方块送到A区","color":"red","destination":"A"},
+  {"text":"请将红色积木放在B区","color":"red","destination":"B"},
+  {"text":"帮我把绿色方块搬到A区域","color":"green","destination":"A"},
+  {"text":"拿绿色的去B区","color":"green","destination":"B"},
+  {"text":"把蓝色积木送往A区","color":"blue","destination":"A"},
+  {"text":"蓝色的放B区","color":"blue","destination":"B"},
+  {"text":"Deliver the red block to zone A","color":"red","destination":"A"},
+  {"text":"Move the green cube to zone B","color":"green","destination":"B"},
+  {"text":"Take the blue block to A","color":"blue","destination":"A"},
+  {"text":"红色方块，目的地B区","color":"red","destination":"B"},
+  {"text":"任务：绿色积木，投放A区","color":"green","destination":"A"},
+  {"text":"目的地B区，物体选蓝色","color":"blue","destination":"B"},
+  {"text":"把黄色方块放A区","reject":true},
+  {"text":"把方块放到B区","reject":true},
+  {"text":"把红色方块拿走","reject":true},
+  {"text":"把红色和蓝色方块送A区","reject":true},
+  {"text":"把绿色方块送A区或者B区","reject":true},
+  {"text":"不要拿红色方块去A区","reject":true},
+  {"text":"停止","reject":true},
+  {"text":"把蓝色方块放到C区","reject":true}
+]

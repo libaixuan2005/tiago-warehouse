@@ -1,0 +1,37 @@
+#!/usr/bin/env python3
+"""Gazebo scoring process. This data never enters the planner."""
+import json
+from pathlib import Path
+
+from gazebo_msgs.msg import ModelStates
+import rclpy
+from rclpy.executors import ExternalShutdownException
+from rclpy.qos import qos_profile_sensor_data
+
+
+def main():
+    rclpy.init()
+    node = rclpy.create_node('crossing_observer')
+    target = Path(node.declare_parameter('output', '').value)
+    with target.open('x', buffering=1) as stream:
+        def observe(message):
+            stamp = node.get_clock().now().nanoseconds * 1e-9
+            poses = {name: [p.position.x, p.position.y]
+                     for name, p in zip(message.name, message.pose)
+                     if name in ('robot1', 'robot2', 'robot3')}
+            if len(poses) == 3:
+                print(json.dumps([round(stamp, 4), poses]), file=stream)
+
+        node.create_subscription(ModelStates, '/warehouse_sim/model_states',
+                                 observe, qos_profile_sensor_data)
+        try:
+            rclpy.spin(node)
+        except (KeyboardInterrupt, ExternalShutdownException):
+            pass
+        finally:
+            node.destroy_node()
+            rclpy.try_shutdown()
+
+
+if __name__ == '__main__':
+    main()

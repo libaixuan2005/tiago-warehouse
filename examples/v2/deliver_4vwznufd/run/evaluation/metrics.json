@@ -1,0 +1,61 @@
+{
+  "passed": false,
+  "seed": 42,
+  "mode": "deliver",
+  "roadblock": null,
+  "expected": [
+    "shelf1",
+    "shelf2",
+    "shelf5"
+  ],
+  "detected": [
+    "shelf1",
+    "shelf2",
+    "shelf5"
+  ],
+  "empty": [
+    "shelf3",
+    "shelf4",
+    "shelf6",
+    "shelf7",
+    "shelf8",
+    "shelf9"
+  ],
+  "missed": [],
+  "unexpected": [],
+  "unresolved": [],
+  "observations_match": true,
+  "spawn_xy_error_mm": {
+    "shelf1": 1.86,
+    "shelf2": 1.86,
+    "shelf5": 1.99
+  },
+  "contacts": {
+    "robot_contact_steps": 0,
+    "robot_collision_events": 0,
+    "static_obstacle_collision_events": 0
+  },
+  "audit_sim_s": 121.3,
+  "total_sim_s": 391.8,
+  "delivered": [
+    [
+      "shelf2",
+      "B"
+    ],
+    [
+      "shelf1",
+      "C"
+    ]
+  ],
+  "dispatch": {
+    "passed": true,
+    "batches": 2,
+    "order_ids": {
+      "B": "initial-B",
+      "A": "demo-A",
+      "C": "demo-C"
+    },
+    "reassignments": 1,
+    "rejected": 1
+  }
+}

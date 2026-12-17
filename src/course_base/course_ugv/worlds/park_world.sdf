@@ -1,0 +1,187 @@
+<?xml version="1.0" ?>
+<!--
+  park_world.sdf —— 园区自主巡检场景（完全离线，内联几何，不依赖 fuel.gazebosim.org）
+
+  布局（俯视，单位 m）：
+    外圈围栏 x∈[-10,10] y∈[-8,8]，内部为「十字走廊 + 四栋建筑」：
+      · 中央南北向走廊 x∈[-4.5,4.5]
+      · 中央东西向走廊 y∈[-2.5,2.5]
+      · 四角四栋建筑（4×4 实心体），位于 (±6.5, ±4.5)
+      · 走廊中散布若干「目标物」（彩色方块），供颜色/目标检测练习使用
+
+  推荐巡逻航点（菱形环线，均在走廊内）：
+      (0, 6, 0)  (6, 0, -1.5708)  (0, -6, 3.1416)  (-6, 0, 1.5708)
+
+  加载验证见 docs/labs/lab_park_patrol.md 与 docs/labs/verify_world.md。
+-->
+<sdf version="1.9">
+  <world name="park_world">
+
+    <!-- 地面：内联定义，完全离线 -->
+    <model name="ground_plane">
+      <static>true</static>
+      <link name="link">
+        <collision name="collision">
+          <geometry>
+            <plane>
+              <normal>0 0 1</normal>
+              <size>40 40</size>
+            </plane>
+          </geometry>
+          <surface>
+            <contact><ode/></contact>
+            <friction>
+              <ode><mu>1.0</mu><mu2>1.0</mu2></ode>
+            </friction>
+          </surface>
+        </collision>
+        <visual name="visual">
+          <geometry>
+            <plane>
+              <normal>0 0 1</normal>
+              <size>40 40</size>
+            </plane>
+          </geometry>
+          <material>
+            <ambient>0.28 0.28 0.28 1</ambient>
+            <diffuse>0.72 0.72 0.72 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <light name="sun" type="directional">
+      <cast_shadows>1</cast_shadows>
+      <pose>0 0 12 0 0 0</pose>
+      <diffuse>0.9 0.9 0.9 1</diffuse>
+      <specular>0.2 0.2 0.2 1</specular>
+      <direction>-0.4 0.3 -0.9</direction>
+    </light>
+
+    <!-- 外圈围栏 -->
+    <model name="fence">
+      <static>true</static>
+      <link name="north">
+        <collision name="c"><geometry><box><size>20 0.2 1</size></box></geometry></collision>
+        <visual name="v"><geometry><box><size>20 0.2 1</size></box></geometry>
+          <material><ambient>0.62 0.62 0.62 1</ambient></material></visual>
+        <pose>0 8 0.5 0 0 0</pose>
+      </link>
+      <link name="south">
+        <collision name="c"><geometry><box><size>20 0.2 1</size></box></geometry></collision>
+        <visual name="v"><geometry><box><size>20 0.2 1</size></box></geometry>
+          <material><ambient>0.62 0.62 0.62 1</ambient></material></visual>
+        <pose>0 -8 0.5 0 0 0</pose>
+      </link>
+      <link name="east">
+        <collision name="c"><geometry><box><size>0.2 16 1</size></box></geometry></collision>
+        <visual name="v"><geometry><box><size>0.2 16 1</size></box></geometry>
+          <material><ambient>0.62 0.62 0.62 1</ambient></material></visual>
+        <pose>10 0 0.5 0 0 0</pose>
+      </link>
+      <link name="west">
+        <collision name="c"><geometry><box><size>0.2 16 1</size></box></geometry></collision>
+        <visual name="v"><geometry><box><size>0.2 16 1</size></box></geometry>
+          <material><ambient>0.62 0.62 0.62 1</ambient></material></visual>
+        <pose>-10 0 0.5 0 0 0</pose>
+      </link>
+    </model>
+
+    <!-- 四栋建筑（4x4 实心体），围出十字走廊 -->
+    <model name="building_nw"><static>true</static>
+      <pose>-6.5 4.5 0.75 0 0 0</pose>
+      <link name="l">
+        <collision name="c"><geometry><box><size>4 4 1.5</size></box></geometry></collision>
+        <visual name="v"><geometry><box><size>4 4 1.5</size></box></geometry>
+          <material><ambient>0.55 0.58 0.62 1</ambient></material></visual>
+      </link>
+    </model>
+    <model name="building_ne"><static>true</static>
+      <pose>6.5 4.5 0.75 0 0 0</pose>
+      <link name="l">
+        <collision name="c"><geometry><box><size>4 4 1.5</size></box></geometry></collision>
+        <visual name="v"><geometry><box><size>4 4 1.5</size></box></geometry>
+          <material><ambient>0.55 0.58 0.62 1</ambient></material></visual>
+      </link>
+    </model>
+    <model name="building_sw"><static>true</static>
+      <pose>-6.5 -4.5 0.75 0 0 0</pose>
+      <link name="l">
+        <collision name="c"><geometry><box><size>4 4 1.5</size></box></geometry></collision>
+        <visual name="v"><geometry><box><size>4 4 1.5</size></box></geometry>
+          <material><ambient>0.55 0.58 0.62 1</ambient></material></visual>
+      </link>
+    </model>
+    <model name="building_se"><static>true</static>
+      <pose>6.5 -4.5 0.75 0 0 0</pose>
+      <link name="l">
+        <collision name="c"><geometry><box><size>4 4 1.5</size></box></geometry></collision>
+        <visual name="v"><geometry><box><size>4 4 1.5</size></box></geometry>
+          <material><ambient>0.55 0.58 0.62 1</ambient></material></visual>
+      </link>
+    </model>
+
+    <!-- 中央花坛（环线中央的障碍，强制机器人绕行） -->
+    <model name="central_planter"><static>true</static>
+      <pose>0 0 0.25 0 0 0</pose>
+      <link name="l">
+        <collision name="c"><geometry><cylinder><radius>1.2</radius><length>0.5</length></cylinder></geometry></collision>
+        <visual name="v"><geometry><cylinder><radius>1.2</radius><length>0.5</length></cylinder></geometry>
+          <material><ambient>0.35 0.55 0.35 1</ambient></material></visual>
+      </link>
+    </model>
+
+    <!-- 走廊中的随机障碍（演示避障与重规划） -->
+    <model name="obstacle_1"><static>true</static>
+      <pose>3.0 3.5 0.4 0 0 0.4</pose>
+      <link name="l">
+        <collision name="c"><geometry><box><size>0.6 0.6 0.8</size></box></geometry></collision>
+        <visual name="v"><geometry><box><size>0.6 0.6 0.8</size></box></geometry>
+          <material><ambient>0.80 0.45 0.20 1</ambient></material></visual>
+      </link>
+    </model>
+    <model name="obstacle_2"><static>true</static>
+      <pose>-3.0 -3.5 0.4 0 0 -0.3</pose>
+      <link name="l">
+        <collision name="c"><geometry><box><size>0.7 0.5 0.8</size></box></geometry></collision>
+        <visual name="v"><geometry><box><size>0.7 0.5 0.8</size></box></geometry>
+          <material><ambient>0.25 0.45 0.75 1</ambient></material></visual>
+      </link>
+    </model>
+
+    <!-- 目标物：彩色方块（供颜色检测 / 目标识别练习） -->
+    <model name="target_red"><static>true</static>
+      <pose>1.6 5.0 0.2 0 0 0</pose>
+      <link name="l">
+        <collision name="c"><geometry><box><size>0.4 0.4 0.4</size></box></geometry></collision>
+        <visual name="v"><geometry><box><size>0.4 0.4 0.4</size></box></geometry>
+          <material><ambient>0.85 0.15 0.15 1</ambient><diffuse>0.85 0.15 0.15 1</diffuse></material></visual>
+      </link>
+    </model>
+    <model name="target_yellow"><static>true</static>
+      <pose>-1.6 -5.0 0.2 0 0 0</pose>
+      <link name="l">
+        <collision name="c"><geometry><box><size>0.4 0.4 0.4</size></box></geometry></collision>
+        <visual name="v"><geometry><box><size>0.4 0.4 0.4</size></box></geometry>
+          <material><ambient>0.92 0.82 0.15 1</ambient><diffuse>0.92 0.82 0.15 1</diffuse></material></visual>
+      </link>
+    </model>
+    <model name="target_blue"><static>true</static>
+      <pose>5.5 1.4 0.2 0 0 0</pose>
+      <link name="l">
+        <collision name="c"><geometry><box><size>0.4 0.4 0.4</size></box></geometry></collision>
+        <visual name="v"><geometry><box><size>0.4 0.4 0.4</size></box></geometry>
+          <material><ambient>0.15 0.35 0.85 1</ambient><diffuse>0.15 0.35 0.85 1</diffuse></material></visual>
+      </link>
+    </model>
+    <model name="target_green"><static>true</static>
+      <pose>-5.5 -1.4 0.2 0 0 0</pose>
+      <link name="l">
+        <collision name="c"><geometry><box><size>0.4 0.4 0.4</size></box></geometry></collision>
+        <visual name="v"><geometry><box><size>0.4 0.4 0.4</size></box></geometry>
+          <material><ambient>0.20 0.70 0.30 1</ambient><diffuse>0.20 0.70 0.30 1</diffuse></material></visual>
+      </link>
+    </model>
+
+  </world>
+</sdf>

@@ -1,0 +1,517 @@
+{
+  "compare": "tracking",
+  "rule": {
+    "mean_duration": 70.06666666666666,
+    "mean_wait": 11.633333333333333,
+    "mean_path_rms_mm": 5.430000000000001,
+    "min_center": 1.763
+  },
+  "mpc": {
+    "mean_duration": 68.93333333333334,
+    "mean_wait": 11.666666666666666,
+    "mean_path_rms_mm": 3.7544444444444443,
+    "min_center": 1.7635
+  },
+  "mean_duration_reduction_pct": 1.6175071360608806,
+  "mean_wait_reduction_pct": -0.2865329512893977,
+  "map_sha256": "c111b8ddd23cb83c3ab42234cd6e176b633e972213f9faa6e95bacf20b902b99",
+  "seed": 42,
+  "pairs": [
+    [
+      {
+        "run": "run",
+        "passed": true,
+        "policy": "timed",
+        "goals": {
+          "robot1": "shelf6",
+          "robot2": "shelf2",
+          "robot3": "shelf3"
+        },
+        "paths_cross": true,
+        "tracking": "rule",
+        "path_rms_mm": {
+          "robot1": 1.74,
+          "robot2": 3.7,
+          "robot3": 10.98
+        },
+        "duration_s": 69.9,
+        "wait_s": {
+          "robot1": 0.0,
+          "robot2": 11.6,
+          "robot3": 0.0
+        },
+        "departure_s": {
+          "robot1": 0.8,
+          "robot2": 10.9,
+          "robot3": 2.0
+        },
+        "docked_s": {
+          "robot3": 24.5,
+          "robot1": 57.9,
+          "robot2": 69.9
+        },
+        "dock_error_m": {
+          "robot1": 0.0236,
+          "robot2": 0.026,
+          "robot3": 0.0256
+        },
+        "closest_pair": [
+          "robot1",
+          "robot2"
+        ],
+        "min_center_m": 1.7797,
+        "closest_at_s": 26.0,
+        "min_crossing_pair_m": 1.7797,
+        "path_lengths_m": {
+          "robot1": 9.923,
+          "robot2": 10.55,
+          "robot3": 2.424
+        },
+        "occupied_s": {
+          "robot1": [
+            17.5,
+            27.0
+          ],
+          "robot2": [
+            29.1,
+            38.6
+          ]
+        },
+        "separation_s": 2.1,
+        "leader_delay_s": 0.0,
+        "guard": true,
+        "samples": 1400,
+        "max_sample_gap_s": 0.1,
+        "contacts": {
+          "robot_contact_steps": 0,
+          "robot_collision_events": 0,
+          "static_obstacle_collision_events": 0
+        }
+      },
+      {
+        "run": "run",
+        "passed": true,
+        "policy": "timed",
+        "goals": {
+          "robot1": "shelf6",
+          "robot2": "shelf2",
+          "robot3": "shelf3"
+        },
+        "paths_cross": true,
+        "tracking": "mpc",
+        "path_rms_mm": {
+          "robot1": 1.35,
+          "robot2": 3.11,
+          "robot3": 7.02
+        },
+        "duration_s": 69.0,
+        "wait_s": {
+          "robot1": 0.0,
+          "robot2": 11.7,
+          "robot3": 0.0
+        },
+        "departure_s": {
+          "robot1": 0.9,
+          "robot2": 10.9,
+          "robot3": 2.1
+        },
+        "docked_s": {
+          "robot3": 20.7,
+          "robot1": 54.9,
+          "robot2": 69.0
+        },
+        "dock_error_m": {
+          "robot1": 0.025,
+          "robot2": 0.0239,
+          "robot3": 0.0213
+        },
+        "closest_pair": [
+          "robot1",
+          "robot2"
+        ],
+        "min_center_m": 1.7635,
+        "closest_at_s": 26.0,
+        "min_crossing_pair_m": 1.7635,
+        "path_lengths_m": {
+          "robot1": 9.923,
+          "robot2": 10.551,
+          "robot3": 2.424
+        },
+        "occupied_s": {
+          "robot1": [
+            17.6,
+            27.1
+          ],
+          "robot2": [
+            29.2,
+            38.7
+          ]
+        },
+        "separation_s": 2.1,
+        "leader_delay_s": 0.0,
+        "guard": true,
+        "samples": 1380,
+        "max_sample_gap_s": 0.1,
+        "contacts": {
+          "robot_contact_steps": 0,
+          "robot_collision_events": 0,
+          "static_obstacle_collision_events": 0
+        }
+      }
+    ],
+    [
+      {
+        "run": "run",
+        "passed": true,
+        "policy": "timed",
+        "goals": {
+          "robot1": "shelf6",
+          "robot2": "shelf2",
+          "robot3": "shelf3"
+        },
+        "paths_cross": true,
+        "tracking": "rule",
+        "path_rms_mm": {
+          "robot1": 2.16,
+          "robot2": 3.68,
+          "robot3": 10.64
+        },
+        "duration_s": 70.2,
+        "wait_s": {
+          "robot1": 0.0,
+          "robot2": 11.7,
+          "robot3": 0.0
+        },
+        "departure_s": {
+          "robot1": 0.9,
+          "robot2": 10.9,
+          "robot3": 2.1
+        },
+        "docked_s": {
+          "robot3": 24.3,
+          "robot1": 58.3,
+          "robot2": 70.2
+        },
+        "dock_error_m": {
+          "robot1": 0.0237,
+          "robot2": 0.0247,
+          "robot3": 0.025
+        },
+        "closest_pair": [
+          "robot1",
+          "robot2"
+        ],
+        "min_center_m": 1.763,
+        "closest_at_s": 26.0,
+        "min_crossing_pair_m": 1.763,
+        "path_lengths_m": {
+          "robot1": 9.922,
+          "robot2": 10.551,
+          "robot3": 2.424
+        },
+        "occupied_s": {
+          "robot1": [
+            17.6,
+            27.1
+          ],
+          "robot2": [
+            29.2,
+            38.7
+          ]
+        },
+        "separation_s": 2.1,
+        "leader_delay_s": 0.0,
+        "guard": true,
+        "samples": 1404,
+        "max_sample_gap_s": 0.1,
+        "contacts": {
+          "robot_contact_steps": 0,
+          "robot_collision_events": 0,
+          "static_obstacle_collision_events": 0
+        }
+      },
+      {
+        "run": "run",
+        "passed": true,
+        "policy": "timed",
+        "goals": {
+          "robot1": "shelf6",
+          "robot2": "shelf2",
+          "robot3": "shelf3"
+        },
+        "paths_cross": true,
+        "tracking": "mpc",
+        "path_rms_mm": {
+          "robot1": 1.32,
+          "robot2": 3.09,
+          "robot3": 6.7
+        },
+        "duration_s": 68.9,
+        "wait_s": {
+          "robot1": 0.0,
+          "robot2": 11.6,
+          "robot3": 0.0
+        },
+        "departure_s": {
+          "robot1": 0.8,
+          "robot2": 10.9,
+          "robot3": 2.2
+        },
+        "docked_s": {
+          "robot3": 20.8,
+          "robot1": 54.1,
+          "robot2": 68.9
+        },
+        "dock_error_m": {
+          "robot1": 0.0233,
+          "robot2": 0.0227,
+          "robot3": 0.0235
+        },
+        "closest_pair": [
+          "robot1",
+          "robot2"
+        ],
+        "min_center_m": 1.7783,
+        "closest_at_s": 26.0,
+        "min_crossing_pair_m": 1.7783,
+        "path_lengths_m": {
+          "robot1": 9.923,
+          "robot2": 10.549,
+          "robot3": 2.424
+        },
+        "occupied_s": {
+          "robot1": [
+            17.5,
+            27.0
+          ],
+          "robot2": [
+            29.1,
+            38.6
+          ]
+        },
+        "separation_s": 2.1,
+        "leader_delay_s": 0.0,
+        "guard": true,
+        "samples": 1380,
+        "max_sample_gap_s": 0.1,
+        "contacts": {
+          "robot_contact_steps": 0,
+          "robot_collision_events": 0,
+          "static_obstacle_collision_events": 0
+        }
+      }
+    ],
+    [
+      {
+        "run": "run",
+        "passed": true,
+        "policy": "timed",
+        "goals": {
+          "robot1": "shelf6",
+          "robot2": "shelf2",
+          "robot3": "shelf3"
+        },
+        "paths_cross": true,
+        "tracking": "rule",
+        "path_rms_mm": {
+          "robot1": 1.67,
+          "robot2": 3.72,
+          "robot3": 10.58
+        },
+        "duration_s": 70.1,
+        "wait_s": {
+          "robot1": 0.0,
+          "robot2": 11.6,
+          "robot3": 0.0
+        },
+        "departure_s": {
+          "robot1": 0.8,
+          "robot2": 10.9,
+          "robot3": 2.0
+        },
+        "docked_s": {
+          "robot3": 24.7,
+          "robot1": 57.8,
+          "robot2": 70.1
+        },
+        "dock_error_m": {
+          "robot1": 0.0247,
+          "robot2": 0.0259,
+          "robot3": 0.0247
+        },
+        "closest_pair": [
+          "robot1",
+          "robot2"
+        ],
+        "min_center_m": 1.778,
+        "closest_at_s": 26.0,
+        "min_crossing_pair_m": 1.778,
+        "path_lengths_m": {
+          "robot1": 9.923,
+          "robot2": 10.551,
+          "robot3": 2.424
+        },
+        "occupied_s": {
+          "robot1": [
+            17.5,
+            27.0
+          ],
+          "robot2": [
+            29.1,
+            38.6
+          ]
+        },
+        "separation_s": 2.1,
+        "leader_delay_s": 0.0,
+        "guard": true,
+        "samples": 1404,
+        "max_sample_gap_s": 0.1,
+        "contacts": {
+          "robot_contact_steps": 0,
+          "robot_collision_events": 0,
+          "static_obstacle_collision_events": 0
+        }
+      },
+      {
+        "run": "run",
+        "passed": true,
+        "policy": "timed",
+        "goals": {
+          "robot1": "shelf6",
+          "robot2": "shelf2",
+          "robot3": "shelf3"
+        },
+        "paths_cross": true,
+        "tracking": "mpc",
+        "path_rms_mm": {
+          "robot1": 1.32,
+          "robot2": 3.18,
+          "robot3": 6.7
+        },
+        "duration_s": 68.9,
+        "wait_s": {
+          "robot1": 0.0,
+          "robot2": 11.7,
+          "robot3": 0.0
+        },
+        "departure_s": {
+          "robot1": 0.9,
+          "robot2": 10.9,
+          "robot3": 2.1
+        },
+        "docked_s": {
+          "robot3": 21.0,
+          "robot1": 54.7,
+          "robot2": 68.9
+        },
+        "dock_error_m": {
+          "robot1": 0.024,
+          "robot2": 0.0249,
+          "robot3": 0.0231
+        },
+        "closest_pair": [
+          "robot1",
+          "robot2"
+        ],
+        "min_center_m": 1.7655,
+        "closest_at_s": 26.0,
+        "min_crossing_pair_m": 1.7655,
+        "path_lengths_m": {
+          "robot1": 9.921,
+          "robot2": 10.55,
+          "robot3": 2.424
+        },
+        "occupied_s": {
+          "robot1": [
+            17.6,
+            27.1
+          ],
+          "robot2": [
+            29.2,
+            38.7
+          ]
+        },
+        "separation_s": 2.1,
+        "leader_delay_s": 0.0,
+        "guard": true,
+        "samples": 1380,
+        "max_sample_gap_s": 0.1,
+        "contacts": {
+          "robot_contact_steps": 0,
+          "robot_collision_events": 0,
+          "static_obstacle_collision_events": 0
+        }
+      }
+    ]
+  ],
+  "delay": {
+    "run": "run",
+    "passed": true,
+    "policy": "timed",
+    "goals": {
+      "robot1": "shelf6",
+      "robot2": "shelf2",
+      "robot3": "shelf3"
+    },
+    "paths_cross": true,
+    "tracking": "mpc",
+    "path_rms_mm": {
+      "robot1": 1.41,
+      "robot2": 3.13,
+      "robot3": 7.26
+    },
+    "duration_s": 79.7,
+    "wait_s": {
+      "robot1": 12.0,
+      "robot2": 23.7,
+      "robot3": 0.0
+    },
+    "departure_s": {
+      "robot1": 0.8,
+      "robot2": 10.9,
+      "robot3": 2.0
+    },
+    "docked_s": {
+      "robot3": 20.9,
+      "robot1": 66.8,
+      "robot2": 79.7
+    },
+    "dock_error_m": {
+      "robot1": 0.0236,
+      "robot2": 0.0243,
+      "robot3": 0.0253
+    },
+    "closest_pair": [
+      "robot1",
+      "robot2"
+    ],
+    "min_center_m": 1.3955,
+    "closest_at_s": 33.4,
+    "min_crossing_pair_m": 1.3955,
+    "path_lengths_m": {
+      "robot1": 9.923,
+      "robot2": 10.549,
+      "robot3": 2.424
+    },
+    "occupied_s": {
+      "robot1": [
+        29.6,
+        39.1
+      ],
+      "robot2": [
+        41.2,
+        50.7
+      ]
+    },
+    "separation_s": 2.1,
+    "leader_delay_s": 12.0,
+    "guard": true,
+    "samples": 1596,
+    "max_sample_gap_s": 0.1,
+    "contacts": {
+      "robot_contact_steps": 0,
+      "robot_collision_events": 0,
+      "static_obstacle_collision_events": 0
+    }
+  }
+}

@@ -1,0 +1,96 @@
+{
+  "mode": "deliver",
+  "traffic": "timed",
+  "success": true,
+  "error": null,
+  "deliveries": {
+    "order-1": {
+      "order": [
+        "shelf5",
+        "A"
+      ],
+      "phase": "DELIVERED",
+      "receipt": {
+        "station": "A",
+        "lift_m": 0.119,
+        "error_m": 0.002,
+        "position": [
+          -6.69,
+          -4.002,
+          0.78
+        ],
+        "static_contacts": 0
+      },
+      "robot": "robot1",
+      "wave": 1
+    },
+    "order-2": {
+      "order": [
+        "shelf2",
+        "B"
+      ],
+      "phase": "DELIVERED",
+      "receipt": {
+        "station": "B",
+        "lift_m": 0.119,
+        "error_m": 0.008,
+        "position": [
+          -6.698,
+          0.0,
+          0.78
+        ],
+        "static_contacts": 0
+      },
+      "robot": "robot1",
+      "wave": 2
+    },
+    "order-3": {
+      "order": [
+        "shelf1",
+        "C"
+      ],
+      "phase": "DELIVERED",
+      "receipt": {
+        "station": "C",
+        "lift_m": 0.119,
+        "error_m": 0.007,
+        "position": [
+          -6.697,
+          4.0,
+          0.78
+        ],
+        "static_contacts": 0
+      },
+      "robot": "robot1",
+      "wave": 3
+    }
+  },
+  "robots": [
+    "robot1"
+  ],
+  "series": true,
+  "sources": [
+    "shelf5",
+    "shelf2",
+    "shelf1"
+  ],
+  "online": false,
+  "initial_zones": [
+    "A",
+    "B",
+    "C"
+  ],
+  "tracking": "rule",
+  "policy_sha256": null,
+  "road_blocks": 0,
+  "return_home": false,
+  "recalled": false,
+  "fault_start": -1.0,
+  "fault_duration": 6.0,
+  "contacts": {
+    "robot_contact_steps": 0,
+    "robot_collision_events": 0,
+    "static_obstacle_collision_events": 0
+  },
+  "duration_sim_s": 1104.2
+}
